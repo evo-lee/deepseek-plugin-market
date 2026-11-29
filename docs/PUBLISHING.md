@@ -69,7 +69,9 @@ git add index.json && git commit -m "chore: publish index" && git push
 
 ## 6. Claude Code / clai 插件
 
-根目录的 `.claude-plugin/marketplace.json` 只列 `clds-english-buddy-for-claude`。它不走 DSH 索引，也不需要 `index.json`；同一个插件可以装进任意 clai profile（clds、clkc、clki……）：
+根目录的 `.claude-plugin/marketplace.json` 列出两个 Claude Code 插件：
+`clds-english-buddy-for-claude` 与 `llm-verifier-for-claude`。它们不走 DSH
+索引，也不需要 `index.json`；可以装进任意 clai profile（clds、clkc、clki……）：
 
 ```sh
 PROFILE="$HOME/.claude-deepseek"    # 或 ~/.claude-kimi-code、~/.claude-kimi
@@ -79,9 +81,15 @@ CLAUDE_CONFIG_DIR="$PROFILE" \
 
 CLAUDE_CONFIG_DIR="$PROFILE" \
   claude plugin install clds-english-buddy-for-claude@litang-deepseek-plugin-market
+
+CLAUDE_CONFIG_DIR="$PROFILE" \
+  claude plugin install llm-verifier-for-claude@litang-deepseek-plugin-market
 ```
 
-插件自身的版本在 `plugins/clds-english-buddy-for-claude/.claude-plugin/plugin.json` 与 `package.json` 里；发版时两处一起改。
+插件自身的版本在各自的 `.claude-plugin/plugin.json` 与 `package.json` 里，发版时
+两处一起改。`llm-verifier-for-claude` 启用后会自动启动自带的 stdio MCP server
+（`.mcp.json`）；发版前用 `claude plugin validate plugins/llm-verifier-for-claude`
+检查清单与 MCP 配置。
 
 ## 上线前检查
 
@@ -91,4 +99,4 @@ CLAUDE_CONFIG_DIR="$PROFILE" \
 - [ ] 每个 DSH 插件的 `locale/{zh,en}.json`、`docs/DETAIL{,.en}.md`、`icon.svg` 都在
 - [ ] 仓库公开，`git+<url>#<commit>&path:plugins/<name>` 能拉到
 - [ ] 在干净 profile 里从 Discover 装一次 DSH 插件，确认能装上、能跑
-- [ ] 在 `~/.claude-deepseek`（clds）和 `~/.claude-kimi-code`（clkc）里各装一次，运行 `doctor --probe` 和 `today`
+- [ ] 在 `~/.claude-deepseek`（clds）和 `~/.claude-kimi-code`（clkc）里各装一次，运行 `doctor --probe`、`today` 与 `/llm-verifier-for-claude:doctor`

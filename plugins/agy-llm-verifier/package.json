@@ -1,0 +1,11 @@
+{
+  "name": "agy-llm-verifier",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "description": "Standalone Antigravity plugin wrapping LLM-as-a-Verifier as a zero-dependency Node.js stdio MCP server and skill.",
+  "scripts": {
+    "test": "node --test 'test/*.test.mjs'"
+  }
+}

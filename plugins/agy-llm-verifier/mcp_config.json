@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "llm-verifier": {
+      "command": "node",
+      "args": [
+        "mcp_server.mjs"
+      ]
+    }
+  }
+}

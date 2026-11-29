@@ -1,0 +1,12 @@
+{
+  "name": "llm-verifier",
+  "displayName": "LLM-as-a-Verifier",
+  "version": "0.1.0",
+  "description": "Best-of-N candidate selection, A/B comparison, and agent trajectory progress scoring using fine-grained token logprob rewards.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Compare two candidate solutions with verifier_compare on correctness and edge-case handling",
+    "Rank multiple patch candidates with verifier_select using the swe_bench criteria",
+    "Score the progress curve of an agent trajectory with verifier_track"
+  ]
+}

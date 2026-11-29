@@ -1,0 +1,33 @@
+{
+  "name": "llm-verifier-for-claude",
+  "version": "0.1.0",
+  "description": "LLM-as-a-Verifier for Claude Code: rank candidate answers, compare an A/B pair, or score an agent trajectory's progress with fine-grained token-logprob rewards.",
+  "author": {
+    "name": "litang"
+  },
+  "license": "MIT",
+  "keywords": [
+    "verifier",
+    "best-of-n",
+    "logprobs",
+    "deepseek",
+    "clds",
+    "claude-code",
+    "mcp"
+  ],
+  "network": {
+    "hosts": [
+      "api.deepseek.com",
+      "localhost",
+      "127.0.0.1"
+    ]
+  },
+  "userConfig": {
+    "deepseek_api_key": {
+      "type": "string",
+      "title": "DeepSeek API key",
+      "description": "Optional. The bundled verifier MCP server needs a backend that returns token-level logprobs. Leave empty to reuse DEEPSEEK_API_KEY, clai's deepseek-api-key file, the clds ANTHROPIC_AUTH_TOKEN, or ~/.dsh/.env.",
+      "sensitive": true
+    }
+  }
+}

@@ -1,9 +1,9 @@
 # deepseek-plugin-market
 
-一个 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) 插件市场，同时收纳一个给 **clai 系列启动器**（clds/DeepSeek、clkc/Kimi Code、clki/Kimi 等）使用的 Claude Code 插件：
+一个 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) 插件市场，同时收纳给 **clai 系列启动器**（clds/DeepSeek、clkc/Kimi Code、clki/Kimi 等）使用的 Claude Code 插件：
 
 - 仓库根是 DSH 的 **插件索引**（`index.json`，`format: 1`）；在 DSH 里打开 **Plugins → Discover → Add index source**，填入发布后的 `index.json` 地址即可浏览与安装。
-- 根目录的 `.claude-plugin/marketplace.json` 是 Claude Code marketplace；任意 clai profile（clds、clkc、clki……）都可以本地添加本仓库并安装英文教练。
+- 根目录的 `.claude-plugin/marketplace.json` 是 Claude Code marketplace；任意 clai profile（clds、clkc、clki……）都可以本地添加本仓库并安装英文教练与 LLM 验证器。
 
 ## 收录的插件
 
@@ -13,9 +13,11 @@
 | [`dsh-deepseek-meter`](plugins/dsh-deepseek-meter/) | DSH | 输入框下方显示 DeepSeek 账户余额与今日 token 用量，悬停看明细，点击刷新 |
 | [`dsh-llm-verifier`](plugins/dsh-llm-verifier/) | DSH | 用 LLM-as-a-Verifier 的 token logprob 细粒度奖励给候选答案排名（`verifier_select`）、对比 A/B（`verifier_compare`）、给 Agent 轨迹打进度曲线（`verifier_track`）；设置页列出每次运行。需要支持 logprob 的后端（默认 DeepSeek） |
 | [`clds-english-buddy-for-claude`](plugins/clds-english-buddy-for-claude/) | Claude Code | 在 clds/DeepSeek、clkc/Kimi Code、clki/Kimi 等 clai 启动器下纠错、翻译、`::` 精炼；复用当前 provider 的 Anthropic 兼容端点，不需要第二个 key；报表由脚本算，模型只展示 |
+| [`llm-verifier-for-claude`](plugins/llm-verifier-for-claude/) | Claude Code | LLM-as-a-Verifier 的 Claude Code 版：自带 stdio MCP server，模型可直接调 `verifier_select` / `verifier_compare` / `verifier_track`；clds 会话零配置复用 DeepSeek key，clkc/clki 端点会拒绝该 token；`/llm-verifier-for-claude:doctor` 诊断 |
 | [`agy-english-buddy`](plugins/agy-english-buddy/) | Antigravity | Antigravity 原生插件：通过 `PreInvocation` Hook 复用 `gemini-4-hydrogen-low` 模型，实现英文纠错、中译英（`The user said:` 可见展示并转发给主 Agent）、错误率统计与全部 7 个工作流 |
+| [`agy-llm-verifier`](plugins/agy-llm-verifier/) | Antigravity | Antigravity 原生插件：零依赖 Node.js Stdio MCP 服务 + Skill，提供 `verifier_select` / `verifier_compare` / `verifier_track` 细粒度 logprob 奖励打分，自动从环境变量或 `~/.dsh/.env` 读取 `DEEPSEEK_API_KEY` |
 
-DSH 与 Claude Code 插件都是纯 JS、零运行时依赖；Antigravity 插件仅用 Python 标准库 + `agy` CLI。
+DSH、Claude Code 以及 `agy-llm-verifier` 都是纯 JS、零运行时依赖；`agy-english-buddy` 仅用 Python 标准库 + `agy` CLI。
 
 > `plugins/` 下同时收纳 DSH、Claude Code 和 Antigravity 插件。`scripts/build-index.mjs` 只索引带 `dsh.bundle.patch` 的目录；非 DSH 插件不会出现在 DSH 的 Discover 里。
 
@@ -31,7 +33,9 @@ DSH 与 Claude Code 插件都是纯 JS、零运行时依赖；Antigravity 插件
 │   ├── dsh-deepseek-meter/     # DSH 插件
 │   ├── dsh-llm-verifier/       # DSH 插件（LLM-as-a-Verifier 排名 / 进度打分）
 │   ├── clds-english-buddy-for-claude/  # Claude Code 插件（clds/clkc/clki），不进 DSH 索引
-│   └── agy-english-buddy/      # Antigravity 原生插件（PreInvocation + Skill），不进 DSH 索引
+│   ├── llm-verifier-for-claude/    # Claude Code 插件（Stdio MCP + Skill），不进 DSH 索引
+│   ├── agy-english-buddy/      # Antigravity 原生插件（PreInvocation + Skill），不进 DSH 索引
+│   └── agy-llm-verifier/       # Antigravity 原生插件（Stdio MCP + Skill），不进 DSH 索引
 ├── docs/PUBLISHING.md          # 发到 GitHub 的步骤
 ├── AGENTS.md                   # 给 AI 编码代理的仓库约定与 DSH 事实
 └── package.json                # 只有脚本入口，无依赖
@@ -61,9 +65,19 @@ CLAUDE_CONFIG_DIR="$PROFILE" \
 
 CLAUDE_CONFIG_DIR="$PROFILE" \
   claude plugin install clds-english-buddy-for-claude@litang-deepseek-plugin-market
+
+CLAUDE_CONFIG_DIR="$PROFILE" \
+  claude plugin install llm-verifier-for-claude@litang-deepseek-plugin-market
 ```
 
-然后重启对应启动器，在会话里运行 `/clds-english-buddy-for-claude:doctor --probe` 验证。详见插件自己的 [README](plugins/clds-english-buddy-for-claude/README.md)。
+然后重启对应启动器，在会话里运行 `/clds-english-buddy-for-claude:doctor --probe` 与
+`/llm-verifier-for-claude:doctor` 验证。详见各自的
+[README](plugins/clds-english-buddy-for-claude/README.md) /
+[README](plugins/llm-verifier-for-claude/README.md)。
+
+`llm-verifier-for-claude` 启用后会自动启动插件自带的 MCP server；clds 会话无需额外
+配置就能复用 DeepSeek key（按 `api.deepseek.com` 端点校验），clkc/clki 的 token
+不会被发给 DeepSeek。
 
 ### Antigravity 插件安装
 
@@ -71,10 +85,12 @@ CLAUDE_CONFIG_DIR="$PROFILE" \
 
 ```sh
 cp -R plugins/agy-english-buddy ~/.gemini/config/plugins/english-buddy
+cp -R plugins/agy-llm-verifier ~/.gemini/config/plugins/llm-verifier
 # 或：agy plugin install ./plugins/agy-english-buddy
+#     agy plugin install ./plugins/agy-llm-verifier
 ```
 
-详见插件自己的 [README](plugins/agy-english-buddy/README.md)。
+详见各插件自己的 [README](plugins/agy-english-buddy/README.md) / [README](plugins/agy-llm-verifier/README.md)。
 
 ## 生成索引
 

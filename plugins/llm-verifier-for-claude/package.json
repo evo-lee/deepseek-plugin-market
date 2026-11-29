@@ -1,0 +1,11 @@
+{
+  "name": "llm-verifier-for-claude",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "LLM-as-a-Verifier as a Claude Code plugin: a bundled stdio MCP server, a skill, and a doctor command.",
+  "scripts": {
+    "test": "node --test 'test/*.test.mjs'"
+  },
+  "license": "MIT"
+}

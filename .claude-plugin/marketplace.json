@@ -4,7 +4,7 @@
     "name": "litang"
   },
   "metadata": {
-    "description": "English coaching for Claude Code on any Anthropic-compatible launcher (clds/DeepSeek, clkc/Kimi, clki/Moonshot) and plugins for DeepSeek Harness"
+    "description": "English coaching and LLM-as-a-Verifier for Claude Code on any Anthropic-compatible launcher (clds/DeepSeek, clkc/Kimi, clki/Moonshot), plus plugins for DeepSeek Harness"
   },
   "plugins": [
     {
@@ -25,6 +25,26 @@
         "clkc",
         "clai",
         "claude-code"
+      ],
+      "category": "developer-tools"
+    },
+    {
+      "name": "llm-verifier-for-claude",
+      "source": "./plugins/llm-verifier-for-claude",
+      "description": "LLM-as-a-Verifier for Claude Code: rank 2–12 candidate answers with verifier_select, compare an A/B pair, or score an agent trajectory's progress — all from fine-grained token-logprob rewards. Ships a bundled stdio MCP server and reuses the clds DeepSeek key.",
+      "version": "0.1.0",
+      "author": {
+        "name": "litang"
+      },
+      "license": "MIT",
+      "keywords": [
+        "verifier",
+        "best-of-n",
+        "logprobs",
+        "deepseek",
+        "clds",
+        "claude-code",
+        "mcp"
       ],
       "category": "developer-tools"
     }

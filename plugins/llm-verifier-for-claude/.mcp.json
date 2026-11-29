@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "llm-verifier": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["${CLAUDE_PLUGIN_ROOT}/mcp_server.mjs"],
+      "env": {
+        "LLM_VERIFIER_USER_KEY": "${user_config.deepseek_api_key}"
+      }
+    }
+  }
+}

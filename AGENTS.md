@@ -11,21 +11,24 @@ Four things in one repo:
 1. **A DSH plugin index** (`index.json`, DSH plugin-market `format: 1`) that
    makes DSH plugins installable from **Plugins → Discover**.
 2. **The DSH plugin sources** it lists, under `plugins/<package-name>/`.
-3. **A Claude Code marketplace** (`.claude-plugin/marketplace.json`) and the
-   clds plugin it lists, `plugins/clds-english-buddy-for-claude/`. That plugin
-   targets Claude Code running on DeepSeek through `clds`; it is not a DSH
-   bundle and must not appear in `index.json`.
-4. **An Antigravity native plugin**, `plugins/agy-english-buddy/` (`plugin.json`,
-   `hooks.json`, Python stdlib scripts, `skills/`, offline `unittest` suite). It
-   is not a DSH bundle and must not have `dsh.bundle.patch` or appear in
-   `index.json`.
+3. **A Claude Code marketplace** (`.claude-plugin/marketplace.json`) listing two
+   plugins: `plugins/clds-english-buddy-for-claude/` (English coaching on clds
+   and other clai launchers) and `plugins/llm-verifier-for-claude/` (a bundled stdio
+   MCP server exposing the verifier tools). Neither is a DSH bundle and neither
+   must appear in `index.json`.
+4. **Antigravity native plugins**, `plugins/agy-english-buddy/` (`plugin.json`,
+   `hooks.json`, Python stdlib scripts, `skills/`, offline `unittest` suite) and
+   `plugins/agy-llm-verifier/` (`plugin.json`, `mcp_config.json`, zero-dep ESM
+   stdio MCP server `mcp_server.mjs`, `lib/`, `criteria/`, `skills/`, offline
+   `node:test` suite). Neither is a DSH bundle and neither must have
+   `dsh.bundle.patch` or appear in `index.json`.
 
 The DSH index is generated from the DSH sources. It is never hand-edited.
 
 ```
 index.json                    generated; do not edit by hand
 scripts/build-index.mjs       the only writer of index.json; skips non-DSH plugins
-plugins/<name>/               DSH bundles, the Claude Code plugin, or the Antigravity plugin
+plugins/<name>/               DSH bundles, Claude Code plugins, or the Antigravity plugins
 .claude-plugin/marketplace.json  Claude Code marketplace for clds
 docs/PUBLISHING.md            release steps
 ```
@@ -37,6 +40,8 @@ npm test                   # all plugin test suites, offline, no credentials
 npm run index              # regenerate index.json from DSH plugins (needs a git remote)
 node plugins/dsh-english-buddy/test/coach.test.mjs   # one DSH suite
 node --test plugins/clds-english-buddy-for-claude/test/*.test.mjs  # Claude Code suite
+node --test plugins/llm-verifier-for-claude/test/*.test.mjs             # Claude Code MCP suite
+claude plugin validate plugins/llm-verifier-for-claude                  # manifest + .mcp.json
 ```
 
 There is no build step and no runtime dependency. Everything is plain ESM
@@ -176,6 +181,48 @@ plain ESM scripts, and offline tests. Facts that cost debugging time:
   the model to recompute JSONL statistics.
 - `build-index.mjs` requires `dsh.bundle.patch`, so this plugin is skipped by the
   DSH index. Do not add that field to it.
+
+### The Claude Code LLM verifier plugin
+
+`plugins/llm-verifier-for-claude/` is the Claude Code port of
+`dsh-llm-verifier`. Claude Code has no Host tool registry, so the three tools
+are a bundled stdio MCP server. Facts that cost debugging time:
+
+- `.mcp.json` at the plugin root (next to `.claude-plugin/`) is the loader:
+  `{"mcpServers": {"llm-verifier": {"type": "stdio", "command": "node",
+  "args": ["${CLAUDE_PLUGIN_ROOT}/mcp_server.mjs"]}}}`. `${CLAUDE_PLUGIN_ROOT}`
+  is substituted in `command`, `args`, and `env`.
+- Enabling the plugin starts the server automatically. There is **no per-server
+  approval prompt** for plugin servers; the trust gate is the plugin install
+  prompt. Tool names become
+  `mcp__plugin_<plugin>_<server>__<tool>` and the server appears in `/mcp` as
+  `plugin:<plugin>:<server>`.
+- stdout is JSON-RPC only. Anything else on stdout looks like a crash.
+- Claude Code **rejects plugin names starting with `claude-`, `anthropic-`,
+  `anthropics-`, `cc-plugin-`** (or exactly `claude`, `claude-code`, …). That is
+  why this plugin is `llm-verifier-for-claude`, matching
+  `clds-english-buddy-for-claude`; both still get a softer "reads as one of
+  Anthropic's own" warning from `claude plugin validate`. The listing icon must
+  be a square PNG (512–2048 px) at `.claude-plugin/icon.png`; SVG is rejected.
+- Claude Code's own env does not leak a usable DeepSeek key: clds exports
+  `ANTHROPIC_AUTH_TOKEN`, not `DEEPSEEK_API_KEY`. `key-sources.mjs` accepts
+  `ANTHROPIC_AUTH_TOKEN` **only** when `ANTHROPIC_BASE_URL` is
+  `api.deepseek.com`; clkc/clki endpoints fail that gate on purpose. It also
+  reads clai's `~/.config/claude-driven-ai-providers/deepseek-api-key`, then
+  `$DSH_HOME/.env`. Never log the key; the doctor reports the source name only.
+- The optional `deepseek_api_key` `userConfig` maps to a **separate**
+  `LLM_VERIFIER_USER_KEY` in `.mcp.json`, never to `DEEPSEEK_API_KEY`: an env
+  entry there would clobber an exported key when the config is unset. An unset
+  value can arrive as a literal `${user_config.…}` string, so `isUsableSecret`
+  rejects `${...}` and falls through to the next source.
+- Local loop: `claude --plugin-dir ./plugins/llm-verifier-for-claude plugin details
+  llm-verifier-for-claude`, `claude plugin validate <dir>`, then `/reload-plugins`
+  in a session. Tests drive `mcp_server.mjs` over stdin with a stub logprob
+  server; they must keep `HOME`/`XDG_CONFIG_HOME`/`DSH_HOME` pointed at a temp
+  dir so a developer's real key can never be read.
+- `build-index.mjs` skips it because `package.json` has no `dsh.bundle.patch`.
+  Do not add a `dsh` field or a `locale/`, `icon.svg`, Settings UI, or client
+  half to it.
 
 ### Never port a Claude Code plugin verbatim into DSH
 
