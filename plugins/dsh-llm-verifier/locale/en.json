@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "LLM verifier",
+    "description": "Ranks candidate answers and scores agent progress with the LLM-as-a-Verifier fine-grained reward: verifier_select, verifier_compare and verifier_track tools, plus a Settings → LLM verifier page listing each run. Needs a logprob-capable backend (DEEPSEEK_API_KEY).",
+    "detail": "docs/DETAIL.en.md"
+  }
+}

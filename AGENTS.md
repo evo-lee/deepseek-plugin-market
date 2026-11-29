@@ -6,7 +6,7 @@ Harness source and cost real debugging time.
 
 ## What this repository is
 
-Three things in one repo:
+Four things in one repo:
 
 1. **A DSH plugin index** (`index.json`, DSH plugin-market `format: 1`) that
    makes DSH plugins installable from **Plugins → Discover**.
@@ -25,7 +25,7 @@ The DSH index is generated from the DSH sources. It is never hand-edited.
 ```
 index.json                    generated; do not edit by hand
 scripts/build-index.mjs       the only writer of index.json; skips non-DSH plugins
-plugins/<name>/               DSH bundles (dsh.bundle.patch) or the Claude Code plugin
+plugins/<name>/               DSH bundles, the Claude Code plugin, or the Antigravity plugin
 .claude-plugin/marketplace.json  Claude Code marketplace for clds
 docs/PUBLISHING.md            release steps
 ```

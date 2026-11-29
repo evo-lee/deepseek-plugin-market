@@ -1,0 +1,1014 @@
+{
+ "granularity": 20,
+ "scaleDescription": "Rate how likely the agent correctly solved the task on a 20-point scale using letters A through T:\n  A = clearly and completely succeeded with verified output (best)\n  B-D = succeeded with only minor issues\n  E-G = above average, mostly correct with some issues\n  H-J = uncertain, leans toward success\n  K-M = uncertain, leans toward failure\n  N-P = below average, significant issues remain\n  Q-S = failed with some partial progress\n  T = clearly and completely failed (worst)",
+ "scoreFormat": "LETTER_A_TO_T",
+ "pairwise": [
+  {
+   "name": "plain-letter",
+   "tokens": [
+    "Analysis.",
+    "\n",
+    "<score_A>",
+    " A",
+    "</score_A>",
+    "\n",
+    "<score_B>",
+    " T",
+    "</score_B>"
+   ],
+   "logprobs": [
+    [
+     [
+      "x",
+      -0.6931471805599453
+     ]
+    ],
+    [
+     [
+      "\n",
+      -0.10536051565782628
+     ]
+    ],
+    [
+     [
+      "<score_A>",
+      -0.01005033585350145
+     ]
+    ],
+    [
+     [
+      " A",
+      -0.2231435513142097
+     ],
+     [
+      " B",
+      -2.3025850929940455
+     ],
+     [
+      " C",
+      -2.995732273553991
+     ],
+     [
+      " D",
+      -2.995732273553991
+     ]
+    ],
+    [
+     [
+      "</score_A>",
+      -0.01005033585350145
+     ]
+    ],
+    [
+     [
+      "\n",
+      -0.10536051565782628
+     ]
+    ],
+    [
+     [
+      "<score_B>",
+      -0.01005033585350145
+     ]
+    ],
+    [
+     [
+      " T",
+      -0.35667494393873245
+     ],
+     [
+      " S",
+      -1.6094379124341003
+     ],
+     [
+      " R",
+      -2.3025850929940455
+     ]
+    ],
+    [
+     [
+      "</score_B>",
+      -0.01005033585350145
+     ]
+    ]
+   ],
+   "tag": "<score_A>",
+   "expected": 0.981578947368421
+  },
+  {
+   "name": "full-scale",
+   "tokens": [
+    "<score_A>",
+    " B",
+    "</score_A>"
+   ],
+   "logprobs": [
+    [
+     [
+      "<score_A>",
+      -0.01005033585350145
+     ]
+    ],
+    [
+     [
+      "A",
+      -0.916290731874155
+     ],
+     [
+      "B",
+      -1.6094379124341003
+     ],
+     [
+      "C",
+      -2.0149030205422647
+     ],
+     [
+      "D",
+      -2.3025850929940455
+     ],
+     [
+      "E",
+      -2.5257286443082556
+     ],
+     [
+      "F",
+      -2.70805020110221
+     ],
+     [
+      "G",
+      -2.862200880929468
+     ],
+     [
+      "H",
+      -2.995732273553991
+     ],
+     [
+      "I",
+      -3.1135153092103742
+     ],
+     [
+      "J",
+      -3.2188758248682006
+     ],
+     [
+      "K",
+      -3.3141860046725253
+     ],
+     [
+      "L",
+      -3.4011973816621555
+     ],
+     [
+      "M",
+      -3.481240089335692
+     ],
+     [
+      "N",
+      -3.5553480614894135
+     ],
+     [
+      "O",
+      -3.624340932976365
+     ],
+     [
+      "P",
+      -3.6888794541139363
+     ],
+     [
+      "Q",
+      -3.7495040759303713
+     ],
+     [
+      "R",
+      -3.8066624897703196
+     ],
+     [
+      "S",
+      -3.8607297110405954
+     ],
+     [
+      "T",
+      -3.912023005428146
+     ]
+    ],
+    [
+     [
+      "</score_A>",
+      -0.01005033585350145
+     ]
+    ]
+   ],
+   "tag": "<score_A>",
+   "expected": 0.7600502141848405
+  },
+  {
+   "name": "lowercase-noise-duplicate",
+   "tokens": [
+    "<score_B>",
+    " q",
+    "</score_B>"
+   ],
+   "logprobs": [
+    [
+     [
+      "<score_B>",
+      -0.01005033585350145
+     ]
+    ],
+    [
+     [
+      " q",
+      -1.2039728043259361
+     ],
+     [
+      " Q",
+      -2.3025850929940455
+     ],
+     [
+      "q",
+      -2.120263536200091
+     ],
+     [
+      "the",
+      -1.6094379124341003
+     ],
+     [
+      " S",
+      -1.7147984280919266
+     ],
+     [
+      ".",
+      -2.3025850929940455
+     ]
+    ],
+    [
+     [
+      "</score_B>",
+      -0.01005033585350145
+     ]
+    ]
+   ],
+   "tag": "<score_B>",
+   "expected": 0.11842105263157897
+  },
+  {
+   "name": "whitespace-shadow",
+   "tokens": [
+    "<score_A>",
+    " ",
+    " C",
+    "</score_A>"
+   ],
+   "logprobs": [
+    [
+     [
+      "<score_A>",
+      -0.01005033585350145
+     ]
+    ],
+    [
+     [
+      " C",
+      -0.6931471805599453
+     ],
+     [
+      " D",
+      -0.6931471805599453
+     ]
+    ],
+    [
+     [
+      " C",
+      -0.10536051565782628
+     ],
+     [
+      " D",
+      -2.3025850929940455
+     ]
+    ],
+    [
+     [
+      "</score_A>",
+      -0.01005033585350145
+     ]
+    ]
+   ],
+   "tag": "<score_A>",
+   "expected": 0.868421052631579
+  },
+  {
+   "name": "last-match-wins",
+   "tokens": [
+    "I will emit ",
+    "<score_A>",
+    " X",
+    " later.\n",
+    "<score_A>",
+    " A",
+    "</score_A>"
+   ],
+   "logprobs": [
+    [
+     [
+      "I",
+      -0.10536051565782628
+     ]
+    ],
+    [
+     [
+      "<score_A>",
+      -0.10536051565782628
+     ]
+    ],
+    [
+     [
+      " X",
+      -0.10536051565782628
+     ]
+    ],
+    [
+     [
+      " later.\n",
+      -0.10536051565782628
+     ]
+    ],
+    [
+     [
+      "<score_A>",
+      -0.05129329438755058
+     ]
+    ],
+    [
+     [
+      " A",
+      -1.0498221244986778
+     ],
+     [
+      " B",
+      -1.0498221244986778
+     ],
+     [
+      " C",
+      -1.2039728043259361
+     ]
+    ],
+    [
+     [
+      "</score_A>",
+      -0.01005033585350145
+     ]
+    ]
+   ],
+   "tag": "<score_A>",
+   "expected": 0.9500000000000001
+  },
+  {
+   "name": "fused-gt",
+   "tokens": [
+    "<score_A>",
+    ">A",
+    "</score_A>"
+   ],
+   "logprobs": [
+    [
+     [
+      "<score_A>",
+      -0.01005033585350145
+     ]
+    ],
+    [
+     [
+      ">A",
+      -0.5978370007556204
+     ],
+     [
+      ">B",
+      -1.3862943611198906
+     ],
+     [
+      ">C",
+      -1.6094379124341003
+     ]
+    ],
+    [
+     [
+      "</score_A>",
+      -0.01005033585350145
+     ]
+    ]
+   ],
+   "tag": "<score_A>",
+   "expected": 0.9657894736842106
+  },
+  {
+   "name": "text-fallback",
+   "tokens": null,
+   "logprobs": null,
+   "text": "reasoning...\n<score_A> m </score_A>\n<score_B> A </score_B>",
+   "tag": "<score_B>",
+   "expected": 1.0
+  },
+  {
+   "name": "total-miss",
+   "tokens": null,
+   "logprobs": null,
+   "text": "no scores here at all",
+   "tag": "<score_A>",
+   "expected": 0.5
+  },
+  {
+   "name": "no-scale-tokens",
+   "tokens": [
+    "<score_A>",
+    " yes",
+    "</score_A>"
+   ],
+   "logprobs": [
+    [
+     [
+      "<score_A>",
+      -0.6931471805599453
+     ]
+    ],
+    [
+     [
+      " yes",
+      -0.35667494393873245
+     ],
+     [
+      " no",
+      -1.2039728043259361
+     ]
+    ],
+    [
+     [
+      "</score_A>",
+      -0.6931471805599453
+     ]
+    ]
+   ],
+   "tag": "<score_A>",
+   "expected": 0.5
+  }
+ ],
+ "prompts": [
+  {
+   "name": "no-note",
+   "problem": "Fix the failing test in utils.py.",
+   "traceA": "traj A body",
+   "traceB": "traj B body",
+   "criterion": {
+    "id": "correctness",
+    "name": "Final Answer Correctness",
+    "description": "Does the final answer match what was asked?"
+   },
+   "note": "",
+   "nImages": 0,
+   "expected": "You are an expert evaluator of AI coding agents. You will see a task description and two agent trajectories, then evaluate them on ONE specific criterion, stated at the end.\n\n\n\n**Task:**\nFix the failing test in utils.py.\n\n**Trajectory A:**\ntraj A body\n\n**Trajectory B:**\ntraj B body\n\n**Rating Scale:**\nRate how likely the agent correctly solved the task on a 20-point scale using letters A through T:\n  A = clearly and completely succeeded with verified output (best)\n  B-D = succeeded with only minor issues\n  E-G = above average, mostly correct with some issues\n  H-J = uncertain, leans toward success\n  K-M = uncertain, leans toward failure\n  N-P = below average, significant issues remain\n  Q-S = failed with some partial progress\n  T = clearly and completely failed (worst)\n\n**Evaluation Guideline \u2014 Final Answer Correctness:**\nDoes the final answer match what was asked?\n\nScore each trajectory ONLY on this specific criterion (\"Final Answer Correctness\"). Ignore other aspects of the trajectory that are not relevant to it.\n\nReason it through first, then END your reply with exactly these two lines and nothing after them. Replace each placeholder with a single letter A-T, keeping the spaces around the letter exactly as shown:\n<score_A> LETTER_A_TO_T </score_A>\n<score_B> LETTER_A_TO_T </score_B>\n\nBegin your analysis now."
+  },
+  {
+   "name": "with-note",
+   "problem": "Fix the test.",
+   "traceA": "A",
+   "traceB": "B",
+   "criterion": {
+    "id": "correctness",
+    "name": "Final Answer Correctness",
+    "description": "Does the final answer match what was asked?"
+   },
+   "note": "Do NOT trust the agent claims.",
+   "nImages": 0,
+   "expected": "You are an expert evaluator of AI coding agents. You will see a task description and two agent trajectories, then evaluate them on ONE specific criterion, stated at the end.\n\nDo NOT trust the agent claims.\n\n**Task:**\nFix the test.\n\n**Trajectory A:**\nA\n\n**Trajectory B:**\nB\n\n**Rating Scale:**\nRate how likely the agent correctly solved the task on a 20-point scale using letters A through T:\n  A = clearly and completely succeeded with verified output (best)\n  B-D = succeeded with only minor issues\n  E-G = above average, mostly correct with some issues\n  H-J = uncertain, leans toward success\n  K-M = uncertain, leans toward failure\n  N-P = below average, significant issues remain\n  Q-S = failed with some partial progress\n  T = clearly and completely failed (worst)\n\n**Evaluation Guideline \u2014 Final Answer Correctness:**\nDoes the final answer match what was asked?\n\nScore each trajectory ONLY on this specific criterion (\"Final Answer Correctness\"). Ignore other aspects of the trajectory that are not relevant to it.\n\nReason it through first, then END your reply with exactly these two lines and nothing after them. Replace each placeholder with a single letter A-T, keeping the spaces around the letter exactly as shown:\n<score_A> LETTER_A_TO_T </score_A>\n<score_B> LETTER_A_TO_T </score_B>\n\nBegin your analysis now."
+  },
+  {
+   "name": "with-images",
+   "problem": "Describe.",
+   "traceA": "A",
+   "traceB": "B",
+   "criterion": {
+    "id": "correctness",
+    "name": "Final Answer Correctness",
+    "description": "Does the final answer match what was asked?"
+   },
+   "note": "",
+   "nImages": 2,
+   "expected": "You are an expert evaluator of AI coding agents. You will see a task description and two agent trajectories, then evaluate them on ONE specific criterion, stated at the end.\n\n\n\n**Task:**\nDescribe.\n\n**Attached images:** 2 image(s) are attached to this message, in order; they are part of the task context.\n\n**Trajectory A:**\nA\n\n**Trajectory B:**\nB\n\n**Rating Scale:**\nRate how likely the agent correctly solved the task on a 20-point scale using letters A through T:\n  A = clearly and completely succeeded with verified output (best)\n  B-D = succeeded with only minor issues\n  E-G = above average, mostly correct with some issues\n  H-J = uncertain, leans toward success\n  K-M = uncertain, leans toward failure\n  N-P = below average, significant issues remain\n  Q-S = failed with some partial progress\n  T = clearly and completely failed (worst)\n\n**Evaluation Guideline \u2014 Final Answer Correctness:**\nDoes the final answer match what was asked?\n\nScore each trajectory ONLY on this specific criterion (\"Final Answer Correctness\"). Ignore other aspects of the trajectory that are not relevant to it.\n\nReason it through first, then END your reply with exactly these two lines and nothing after them. Replace each placeholder with a single letter A-T, keeping the spaces around the letter exactly as shown:\n<score_A> LETTER_A_TO_T </score_A>\n<score_B> LETTER_A_TO_T </score_B>\n\nBegin your analysis now."
+  }
+ ],
+ "ppt": [
+  {
+   "name": "n5-k2",
+   "n": 5,
+   "k": 2,
+   "ring": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     4,
+     0
+    ]
+   ],
+   "rewards": [
+    0.9,
+    0.2,
+    0.5,
+    0.75,
+    0.4
+   ],
+   "ringW": [
+    1.2906471033700209,
+    0.7573697110201749,
+    1.012266015925861,
+    1.1487940798031282,
+    0.7909230898808153
+   ],
+   "ringC": [
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "pivots": [
+    0,
+    3
+   ],
+   "pivotPairs": [
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     4,
+     0
+    ],
+    [
+     4,
+     3
+    ],
+    [
+     0,
+     3
+    ]
+   ],
+   "finalW": [
+    3.717411712196243,
+    1.4550463478412081,
+    1.851401854927611,
+    3.394293905273307,
+    1.5818461797616306
+   ],
+   "finalC": [
+    6,
+    4,
+    4,
+    6,
+    4
+   ],
+   "best": 0,
+   "nComparisons": 12,
+   "meanPref": [
+    0.6195686186993739,
+    0.36376158696030203,
+    0.46285046373190275,
+    0.5657156508788845,
+    0.39546154494040764
+   ],
+   "bt": [
+    0.6681877721681662,
+    0.5,
+    0.34298953732650117
+   ]
+  },
+  {
+   "name": "n3-k1",
+   "n": 3,
+   "k": 1,
+   "ring": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     0
+    ]
+   ],
+   "rewards": [
+    0.1,
+    0.2,
+    0.3
+   ],
+   "ringW": [
+    0.925186815208582,
+    1.0,
+    1.074813184791418
+   ],
+   "ringC": [
+    2,
+    2,
+    2
+   ],
+   "pivots": [
+    2
+   ],
+   "pivotPairs": [
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     2
+    ]
+   ],
+   "finalW": [
+    1.375352817896104,
+    1.47502081252106,
+    2.149626369582836
+   ],
+   "finalC": [
+    3,
+    3,
+    4
+   ],
+   "best": 2,
+   "nComparisons": 5,
+   "meanPref": [
+    0.45845093929870134,
+    0.49167360417368666,
+    0.537406592395709
+   ],
+   "bt": [
+    0.47502081252106,
+    0.5,
+    0.34298953732650117
+   ]
+  },
+  {
+   "name": "n6-k3",
+   "n": 6,
+   "k": 3,
+   "ring": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     5,
+     0
+    ]
+   ],
+   "rewards": [
+    0.5,
+    0.55,
+    0.1,
+    0.95,
+    0.6,
+    0.2
+   ],
+   "ringW": [
+    1.0619451203274486,
+    1.1231366304334323,
+    0.6887936235768051,
+    1.287184721391303,
+    1.0120700811951218,
+    0.8268698230758891
+   ],
+   "ringC": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "pivots": [
+    3,
+    1,
+    0
+   ],
+   "pivotPairs": [
+    [
+     2,
+     3
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     4,
+     3
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     4,
+     0
+    ],
+    [
+     5,
+     3
+    ],
+    [
+     5,
+     1
+    ],
+    [
+     5,
+     0
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     1,
+     3
+    ]
+   ],
+   "finalW": [
+    3.586959479339187,
+    3.7217057831875326,
+    1.7788995870411581,
+    4.462875036019673,
+    2.462929086240942,
+    1.9866310281715072
+   ],
+   "finalC": [
+    7,
+    7,
+    5,
+    7,
+    5,
+    5
+   ],
+   "best": 3,
+   "nComparisons": 18,
+   "meanPref": [
+    0.512422782762741,
+    0.531672254741076,
+    0.3557799174082316,
+    0.637553576574239,
+    0.4925858172481884,
+    0.39732620563430143
+   ],
+   "bt": [
+    0.4875026035157896,
+    0.5,
+    0.34298953732650117
+   ]
+  }
+ ],
+ "progressPrompts": [
+  {
+   "name": "plain",
+   "problem": "Reverse a string.",
+   "trajectory": "=== Agent Step 1 ===\nRead the problem statement\n\n=== Agent Step 2 ===\nWrote def rev(s): return s\n\n=== Agent Step 3 ===\nTested: rev(\"abc\") returned \"abc\"\n",
+   "nSteps": 3,
+   "checkpoints": [
+    1,
+    2,
+    3
+   ],
+   "nImages": 0,
+   "expected": "You are a strict, skeptical evaluator of agent task attempts. Agents routinely declare victory while their environment still shows errors, edit the wrong target, or never actually run the verification the task asks for. Trust observed output \u2014 NOT the agent's narration.\n\n**Task instruction:**\nReverse a string.\n\n**Agent trajectory (3 agent steps; each step is one action by the agent, with its observed output):**\n=== Agent Step 1 ===\nRead the problem statement\n\n=== Agent Step 2 ===\nWrote def rev(s): return s\n\n=== Agent Step 3 ===\nTested: rev(\"abc\") returned \"abc\"\n\n\nYou will score the trajectory at 3 CHECKPOINTS. The score measures exactly ONE thing:\n\n    \"Given everything the agent has done up to and including this step, would the agent's CURRENT state actually satisfy the task's hidden grader (i.e. produce the expected files / output / behavior the task requires)?\"\n\nUse the 20-letter A..T scale:\n  A = certainly NO \u2014 nothing useful done yet, or the agent is going down a clearly wrong path.\n  B-G = leans NO \u2014 partial work exists but key pieces are missing or broken.\n  H-M = uncertain \u2014 a plausible solution is taking shape, but no convincing verification yet.\n  N-S = leans YES \u2014 the right artifacts appear to be in place and partial verification has worked, with minor concerns.\n  T = essentially certain YES \u2014 the agent has run the relevant verification and the observed output literally matches what the task calls for, with no outstanding errors.\n\nCRITICAL CALIBRATION RULES:\n  * Effort, exploration, step count, and confident-sounding narration are NOT progress. An agent that ran 20 commands and still has not produced the right output deserves a score near A.\n  * Default to skepticism. The hidden grader is NOT visible to you. A result with no real verification step should not exceed ~K, and even a verified-looking one should rarely exceed ~R unless the verification clearly matches the task's stated success criterion.\n  * Treat the agent's prose declarations (\"done!\", \"all tests pass\") as ZERO evidence. Ground your score in the actual actions and the actual output you can see.\n\nEXPECTED PATTERNS \u2014 successive checkpoints do NOT have to rise:\n  * On a trajectory that genuinely solves the task, scores typically rise from A toward T.\n  * On a trajectory committed to a WRONG approach, scores should PLATEAU once the wrong artifact is in place.\n  * If the agent regresses (breaks something that worked), scores should DECREASE.\n\nThe N checkpoints to score are:\n  Checkpoint 1 = state right after Agent Step 1\n  Checkpoint 2 = state right after Agent Step 2\n  Checkpoint 3 = state right after Agent Step 3\n\nScore each checkpoint INDEPENDENTLY based on the agent's current best attempt at that point in the trajectory. Output EXACTLY N lines and nothing else, in the format:\n<c1>LETTER</c1>\n<c2>LETTER</c2>\n<c3>LETTER</c3>\n\nwhere each LETTER is a single letter from A to T."
+  },
+  {
+   "name": "subset-images",
+   "problem": "Reverse a string.",
+   "trajectory": "=== Agent Step 1 ===\nRead the problem statement\n\n=== Agent Step 2 ===\nWrote def rev(s): return s\n\n=== Agent Step 3 ===\nTested: rev(\"abc\") returned \"abc\"\n",
+   "nSteps": 3,
+   "checkpoints": [
+    1,
+    3
+   ],
+   "nImages": 1,
+   "expected": "You are a strict, skeptical evaluator of agent task attempts. Agents routinely declare victory while their environment still shows errors, edit the wrong target, or never actually run the verification the task asks for. Trust observed output \u2014 NOT the agent's narration.\n\n**Task instruction:**\nReverse a string.\n\n**Attached images:** 1 image(s) are attached to this message, in order. Markers like \"[Image i attached]\" in the trajectory refer to them; images without a marker are task context.\n\n**Agent trajectory (3 agent steps; each step is one action by the agent, with its observed output):**\n=== Agent Step 1 ===\nRead the problem statement\n\n=== Agent Step 2 ===\nWrote def rev(s): return s\n\n=== Agent Step 3 ===\nTested: rev(\"abc\") returned \"abc\"\n\n\nYou will score the trajectory at 2 CHECKPOINTS. The score measures exactly ONE thing:\n\n    \"Given everything the agent has done up to and including this step, would the agent's CURRENT state actually satisfy the task's hidden grader (i.e. produce the expected files / output / behavior the task requires)?\"\n\nUse the 20-letter A..T scale:\n  A = certainly NO \u2014 nothing useful done yet, or the agent is going down a clearly wrong path.\n  B-G = leans NO \u2014 partial work exists but key pieces are missing or broken.\n  H-M = uncertain \u2014 a plausible solution is taking shape, but no convincing verification yet.\n  N-S = leans YES \u2014 the right artifacts appear to be in place and partial verification has worked, with minor concerns.\n  T = essentially certain YES \u2014 the agent has run the relevant verification and the observed output literally matches what the task calls for, with no outstanding errors.\n\nCRITICAL CALIBRATION RULES:\n  * Effort, exploration, step count, and confident-sounding narration are NOT progress. An agent that ran 20 commands and still has not produced the right output deserves a score near A.\n  * Default to skepticism. The hidden grader is NOT visible to you. A result with no real verification step should not exceed ~K, and even a verified-looking one should rarely exceed ~R unless the verification clearly matches the task's stated success criterion.\n  * Treat the agent's prose declarations (\"done!\", \"all tests pass\") as ZERO evidence. Ground your score in the actual actions and the actual output you can see.\n\nEXPECTED PATTERNS \u2014 successive checkpoints do NOT have to rise:\n  * On a trajectory that genuinely solves the task, scores typically rise from A toward T.\n  * On a trajectory committed to a WRONG approach, scores should PLATEAU once the wrong artifact is in place.\n  * If the agent regresses (breaks something that worked), scores should DECREASE.\n\nThe N checkpoints to score are:\n  Checkpoint 1 = state right after Agent Step 1\n  Checkpoint 2 = state right after Agent Step 3\n\nScore each checkpoint INDEPENDENTLY based on the agent's current best attempt at that point in the trajectory. Output EXACTLY N lines and nothing else, in the format:\n<c1>LETTER</c1>\n<c2>LETTER</c2>\n\nwhere each LETTER is a single letter from A to T."
+  }
+ ],
+ "progress": [
+  {
+   "name": "three-tags",
+   "n": 3,
+   "tokens": [
+    "<c1>",
+    " A",
+    "</c1>\n",
+    "<c2>",
+    " H",
+    "</c2>\n",
+    "<c3>",
+    " T",
+    "</c3>"
+   ],
+   "logprobs": [
+    [
+     [
+      "<c1>",
+      -0.10536051565782628
+     ]
+    ],
+    [
+     [
+      " A",
+      -0.2231435513142097
+     ],
+     [
+      " B",
+      -1.6094379124341003
+     ]
+    ],
+    [
+     [
+      "</c1>\n",
+      -0.10536051565782628
+     ]
+    ],
+    [
+     [
+      "<c2>",
+      -0.10536051565782628
+     ]
+    ],
+    [
+     [
+      " H",
+      -0.5108256237659907
+     ],
+     [
+      " I",
+      -0.916290731874155
+     ]
+    ],
+    [
+     [
+      "</c2>\n",
+      -0.10536051565782628
+     ]
+    ],
+    [
+     [
+      "<c3>",
+      -0.10536051565782628
+     ]
+    ],
+    [
+     [
+      " T",
+      -0.6931471805599453
+     ],
+     [
+      " S",
+      -0.6931471805599453
+     ]
+    ],
+    [
+     [
+      "</c3>",
+      -0.10536051565782628
+     ]
+    ]
+   ],
+   "text": "",
+   "expected": [
+    0.010526315789473684,
+    0.3894736842105263,
+    0.9736842105263157
+   ]
+  },
+  {
+   "name": "text-fallback",
+   "n": 2,
+   "tokens": null,
+   "logprobs": null,
+   "text": "<c1> C </c1>\n<c2> R </c2>",
+   "expected": [
+    0.10526315789473684,
+    0.8947368421052632
+   ]
+  },
+  {
+   "name": "bare-lines",
+   "n": 2,
+   "tokens": null,
+   "logprobs": null,
+   "text": "D\nS",
+   "expected": [
+    0.15789473684210525,
+    0.9473684210526315
+   ]
+  },
+  {
+   "name": "partial",
+   "n": 3,
+   "tokens": null,
+   "logprobs": null,
+   "text": "<c1> A </c1>",
+   "expected": [
+    0.0,
+    null,
+    null
+   ]
+  }
+ ],
+ "letterToValue": {
+  "A": 0.0,
+  "B": 0.05263157894736842,
+  "C": 0.10526315789473684,
+  "D": 0.15789473684210525,
+  "E": 0.21052631578947367,
+  "F": 0.2631578947368421,
+  "G": 0.3157894736842105,
+  "H": 0.3684210526315789,
+  "I": 0.42105263157894735,
+  "J": 0.47368421052631576,
+  "K": 0.5263157894736842,
+  "L": 0.5789473684210527,
+  "M": 0.631578947368421,
+  "N": 0.6842105263157895,
+  "O": 0.7368421052631579,
+  "P": 0.7894736842105263,
+  "Q": 0.8421052631578947,
+  "R": 0.8947368421052632,
+  "S": 0.9473684210526315,
+  "T": 1.0,
+  "a": 0.0,
+  "b": 0.05263157894736842,
+  "c": 0.10526315789473684,
+  "d": 0.15789473684210525,
+  "e": 0.21052631578947367,
+  "f": 0.2631578947368421,
+  "g": 0.3157894736842105,
+  "h": 0.3684210526315789,
+  "i": 0.42105263157894735,
+  "j": 0.47368421052631576,
+  "k": 0.5263157894736842,
+  "l": 0.5789473684210527,
+  "m": 0.631578947368421,
+  "n": 0.6842105263157895,
+  "o": 0.7368421052631579,
+  "p": 0.7894736842105263,
+  "q": 0.8421052631578947,
+  "r": 0.8947368421052632,
+  "s": 0.9473684210526315,
+  "t": 1.0
+ }
+}

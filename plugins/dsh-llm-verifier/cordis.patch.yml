@@ -1,0 +1,11 @@
+- insert:
+    - id: llm-verifier
+      name: 'dsh-llm-verifier'
+      config:
+        backend: deepseek
+        model: deepseek-flash
+        apiKeyRef: DEEPSEEK_API_KEY
+        reasoningEffort: high
+        nEvaluations: 2
+        pivots: 2
+        concurrency: 8

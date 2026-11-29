@@ -11,6 +11,7 @@
 |---|---|---|
 | [`dsh-english-buddy`](plugins/dsh-english-buddy/) | DSH | 在模型看到之前把 prompt 纠错或改写成英文（中文→英文、`::` 重写、`;;` 原样放行），输入框下方显示今天改了什么，`/english-buddy-today` 出日报 |
 | [`dsh-deepseek-meter`](plugins/dsh-deepseek-meter/) | DSH | 输入框下方显示 DeepSeek 账户余额与今日 token 用量，悬停看明细，点击刷新 |
+| [`dsh-llm-verifier`](plugins/dsh-llm-verifier/) | DSH | 用 LLM-as-a-Verifier 的 token logprob 细粒度奖励给候选答案排名（`verifier_select`）、对比 A/B（`verifier_compare`）、给 Agent 轨迹打进度曲线（`verifier_track`）；设置页列出每次运行。需要支持 logprob 的后端（默认 DeepSeek） |
 | [`clds-english-buddy-for-claude`](plugins/clds-english-buddy-for-claude/) | Claude Code | 在 clds/DeepSeek、clkc/Kimi Code、clki/Kimi 等 clai 启动器下纠错、翻译、`::` 精炼；复用当前 provider 的 Anthropic 兼容端点，不需要第二个 key；报表由脚本算，模型只展示 |
 | [`agy-english-buddy`](plugins/agy-english-buddy/) | Antigravity | Antigravity 原生插件：通过 `PreInvocation` Hook 复用 `gemini-4-hydrogen-low` 模型，实现英文纠错、中译英（`The user said:` 可见展示并转发给主 Agent）、错误率统计与全部 7 个工作流 |
 
@@ -28,6 +29,7 @@ DSH 与 Claude Code 插件都是纯 JS、零运行时依赖；Antigravity 插件
 ├── plugins/
 │   ├── dsh-english-buddy/      # DSH 插件，自带 README / docs / locale / icon / test
 │   ├── dsh-deepseek-meter/     # DSH 插件
+│   ├── dsh-llm-verifier/       # DSH 插件（LLM-as-a-Verifier 排名 / 进度打分）
 │   ├── clds-english-buddy-for-claude/  # Claude Code 插件（clds/clkc/clki），不进 DSH 索引
 │   └── agy-english-buddy/      # Antigravity 原生插件（PreInvocation + Skill），不进 DSH 索引
 ├── docs/PUBLISHING.md          # 发到 GitHub 的步骤
@@ -42,6 +44,7 @@ DSH 与 Claude Code 插件都是纯 JS、零运行时依赖；Antigravity 插件
 ```sh
 dsh plugin --profile desktop add ./plugins/dsh-english-buddy
 dsh plugin --profile desktop add ./plugins/dsh-deepseek-meter
+dsh plugin --profile desktop add ./plugins/dsh-llm-verifier
 ```
 
 或者用 GUI：**Plugins → Add plugin** 选目录。开发时用 `link:` 装一次，之后改代码只需重启或重新启用插件行。
@@ -103,7 +106,7 @@ node scripts/build-index.mjs --repo-url https://github.com/<owner>/deepseek-plug
 npm test
 ```
 
-全部离线：`dsh-english-buddy` 的提示改写与历史存储（46 个断言级用例）、`dsh-deepseek-meter` 的状态路由，以及 `clds-english-buddy-for-claude` 的 52 个用例（clds/clkc/clki provider 解析、凭据隔离、manifest/marketplace 一致性、语言检测、注解、literal guard、hook 端到端、报表、配置）。Claude Code 插件的 hook 测试用本地 HTTP 桩，不联网、不需要凭据。
+全部离线：`dsh-english-buddy` 的提示改写与历史存储（46 个断言级用例）、`dsh-deepseek-meter` 的状态路由、`dsh-llm-verifier` 的 18 个用例（与上游 Python 实现逐例对拍 + 假 logprob 后端的端到端编排），以及 `clds-english-buddy-for-claude` 的 52 个用例（clds/clkc/clki provider 解析、凭据隔离、manifest/marketplace 一致性、语言检测、注解、literal guard、hook 端到端、报表、配置）。Claude Code 插件的 hook 测试用本地 HTTP 桩，不联网、不需要凭据。
 
 ## 发布
 
@@ -119,4 +122,4 @@ git add index.json && git commit -m "chore: publish index" && git push
 
 ## 许可
 
-ISC。`dsh-english-buddy` 与 `clds-english-buddy-for-claude` 的教练规则、输出格式与参考技能参考 [`xiaolai/english-buddy-for-claude`](https://github.com/xiaolai/english-buddy-for-claude)（ISC，Copyright © 2026 Xiaolai Li）；前者按 DSH 接口重写，后者按 Claude Code + clai provider 接口重写。
+ISC。`dsh-english-buddy` 与 `clds-english-buddy-for-claude` 的教练规则、输出格式与参考技能参考 [`xiaolai/english-buddy-for-claude`](https://github.com/xiaolai/english-buddy-for-claude)（ISC，Copyright © 2026 Xiaolai Li）；前者按 DSH 接口重写，后者按 Claude Code + clai provider 接口重写。`dsh-llm-verifier` 是 [`llm-as-a-verifier`](https://github.com/llm-as-a-verifier/llm-as-a-verifier) 的 MIT 许可 JavaScript 移植，许可证见插件目录的 [LICENSE](plugins/dsh-llm-verifier/LICENSE)。

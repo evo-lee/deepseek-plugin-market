@@ -87,7 +87,7 @@ CLAUDE_CONFIG_DIR="$PROFILE" \
 
 - [ ] `npm test` 全绿（离线，无凭据），包括 `clds-english-buddy-for-claude` 的测试
 - [ ] `npm run index` 成功，`index.json` 里的 `commit` 等于 `git rev-parse HEAD` **之前**那次提交
-- [ ] `index.json` 只包含两个 DSH 插件，不包含 Claude Code 插件
+- [ ] `index.json` 只包含三个 DSH 插件（`dsh-english-buddy`、`dsh-deepseek-meter`、`dsh-llm-verifier`），不包含 Claude Code 插件
 - [ ] 每个 DSH 插件的 `locale/{zh,en}.json`、`docs/DETAIL{,.en}.md`、`icon.svg` 都在
 - [ ] 仓库公开，`git+<url>#<commit>&path:plugins/<name>` 能拉到
 - [ ] 在干净 profile 里从 Discover 装一次 DSH 插件，确认能装上、能跑

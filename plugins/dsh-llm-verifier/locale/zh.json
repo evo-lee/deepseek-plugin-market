@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "LLM 验证器",
+    "description": "用 LLM-as-a-Verifier 的细粒度奖励给候选答案排名、给 Agent 进度打分：提供 verifier_select、verifier_compare、verifier_track 三个工具，并在设置 → LLM 验证器 中列出每次运行。需要支持 logprob 的后端（DEEPSEEK_API_KEY）。",
+    "detail": "docs/DETAIL.md"
+  }
+}
