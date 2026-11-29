@@ -36,11 +36,11 @@
       "versions": [
         {
           "version": "0.1.1",
-          "publishTimestamp": 1795960321,
+          "publishTimestamp": 1795964031,
           "source": {
             "type": "git",
             "url": "https://github.com/evo-lee/deepseek-plugin-market",
-            "commit": "e295bf49240266171e601cddd52b4b2ac4ea7e1d",
+            "commit": "ade6892c24e783f47d529103302e26c8c4e2ab06",
             "path": "plugins/dsh-english-buddy"
           }
         }
@@ -67,11 +67,11 @@
       "versions": [
         {
           "version": "0.1.0",
-          "publishTimestamp": 1795960321,
+          "publishTimestamp": 1795964031,
           "source": {
             "type": "git",
             "url": "https://github.com/evo-lee/deepseek-plugin-market",
-            "commit": "e295bf49240266171e601cddd52b4b2ac4ea7e1d",
+            "commit": "ade6892c24e783f47d529103302e26c8c4e2ab06",
             "path": "plugins/dsh-deepseek-meter"
           }
         }
@@ -98,11 +98,11 @@
       "versions": [
         {
           "version": "0.1.0",
-          "publishTimestamp": 1795960321,
+          "publishTimestamp": 1795964031,
           "source": {
             "type": "git",
             "url": "https://github.com/evo-lee/deepseek-plugin-market",
-            "commit": "e295bf49240266171e601cddd52b4b2ac4ea7e1d",
+            "commit": "ade6892c24e783f47d529103302e26c8c4e2ab06",
             "path": "plugins/dsh-llm-verifier"
           }
         }
