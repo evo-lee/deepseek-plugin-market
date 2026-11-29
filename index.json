@@ -5,8 +5,8 @@
     "zh": "litang 的 DeepSeek Harness 插件"
   },
   "description": {
-    "en": "A prompt coach and a usage meter for DeepSeek Harness.",
-    "zh": "DeepSeek Harness 的英文提示教练与用量表。"
+    "en": "A prompt coach, a usage meter, and a graded output verifier for DeepSeek Harness.",
+    "zh": "DeepSeek Harness 的英文提示教练、用量表与 LLM 输出验证器。"
   },
   "metadata": {
     "categories": {
@@ -21,6 +21,12 @@
           "en": "Usage and balance",
           "zh": "用量与余额"
         }
+      },
+      "verification": {
+        "title": {
+          "en": "Verification and ranking",
+          "zh": "验证与排序"
+        }
       }
     }
   },
@@ -30,11 +36,11 @@
       "versions": [
         {
           "version": "0.1.1",
-          "publishTimestamp": 1795501164,
+          "publishTimestamp": 1795960321,
           "source": {
             "type": "git",
             "url": "https://github.com/evo-lee/deepseek-plugin-market",
-            "commit": "d112a61b69d58b956541d743d5c7b295cd31a169",
+            "commit": "e295bf49240266171e601cddd52b4b2ac4ea7e1d",
             "path": "plugins/dsh-english-buddy"
           }
         }
@@ -61,11 +67,11 @@
       "versions": [
         {
           "version": "0.1.0",
-          "publishTimestamp": 1795501164,
+          "publishTimestamp": 1795960321,
           "source": {
             "type": "git",
             "url": "https://github.com/evo-lee/deepseek-plugin-market",
-            "commit": "d112a61b69d58b956541d743d5c7b295cd31a169",
+            "commit": "e295bf49240266171e601cddd52b4b2ac4ea7e1d",
             "path": "plugins/dsh-deepseek-meter"
           }
         }
@@ -85,6 +91,37 @@
       "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJEZWVwU2VlayBtZXRlciI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9Im1ldGVyLXJpbmciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjMmI3ZmZmIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzEyYjhhNiIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICA8L2RlZnM+CiAgPHJlY3QgeD0iNCIgeT0iNCIgd2lkdGg9IjU2IiBoZWlnaHQ9IjU2IiByeD0iMTUiIGZpbGw9InVybCgjbWV0ZXItcmluZykiLz4KICA8cGF0aCBkPSJNMTcgNDFhMTUgMTUgMCAwIDEgMzAgMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjQuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBvcGFjaXR5PSIwLjM1Ii8+CiAgPHBhdGggZD0iTTE3IDQxYTE1IDE1IDAgMCAxIDIxLjUtMTMuOSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjQuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgPGNpcmNsZSBjeD0iMzIiIGN5PSI0MSIgcj0iMy40IiBmaWxsPSIjZmZmZmZmIi8+Cjwvc3ZnPgo=",
       "metadata": {
         "category": "observability"
+      }
+    },
+    {
+      "name": "dsh-llm-verifier",
+      "versions": [
+        {
+          "version": "0.1.0",
+          "publishTimestamp": 1795960321,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/evo-lee/deepseek-plugin-market",
+            "commit": "e295bf49240266171e601cddd52b4b2ac4ea7e1d",
+            "path": "plugins/dsh-llm-verifier"
+          }
+        }
+      ],
+      "repository": {
+        "url": "https://github.com/evo-lee/deepseek-plugin-market",
+        "directory": "plugins/dsh-llm-verifier"
+      },
+      "title": {
+        "en": "LLM verifier",
+        "zh": "LLM 验证器"
+      },
+      "description": {
+        "en": "Ranks candidate answers and scores agent progress with the LLM-as-a-Verifier fine-grained reward: verifier_select, verifier_compare and verifier_track tools, plus a Settings → LLM verifier page listing each run. Needs a logprob-capable backend (DEEPSEEK_API_KEY).",
+        "zh": "用 LLM-as-a-Verifier 的细粒度奖励给候选答案排名、给 Agent 进度打分：提供 verifier_select、verifier_compare、verifier_track 三个工具，并在设置 → LLM 验证器 中列出每次运行。需要支持 logprob 的后端（DEEPSEEK_API_KEY）。"
+      },
+      "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzNiIgaGVpZ2h0PSIzNiIgdmlld0JveD0iMCAwIDM2IDM2IiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IlJhbmtlZCBjYW5kaWRhdGVzIj4KICA8ZyBmaWxsPSIjYTljZGU5Ij4KICAgIDxyZWN0IHg9IjQuNSIgeT0iMTkiIHdpZHRoPSI2IiBoZWlnaHQ9IjEwIiByeD0iMS41Ii8+CiAgICA8cmVjdCB4PSIxNSIgeT0iMTMiIHdpZHRoPSI2IiBoZWlnaHQ9IjE2IiByeD0iMS41Ii8+CiAgPC9nPgogIDxyZWN0IHg9IjI1LjUiIHk9IjciIHdpZHRoPSI2IiBoZWlnaHQ9IjIyIiByeD0iMS41IiBmaWxsPSIjMjQ3YmJmIi8+Cjwvc3ZnPgo=",
+      "metadata": {
+        "category": "verification"
       }
     }
   ]
