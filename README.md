@@ -122,7 +122,7 @@ node scripts/build-index.mjs --repo-url https://github.com/<owner>/deepseek-plug
 npm test
 ```
 
-全部离线：`dsh-english-buddy` 的提示改写与历史存储（46 个断言级用例）、`dsh-deepseek-meter` 的状态路由、`dsh-llm-verifier` 的 18 个用例（与上游 Python 实现逐例对拍 + 假 logprob 后端的端到端编排），以及 `clds-english-buddy-for-claude` 的 52 个用例（clds/clkc/clki provider 解析、凭据隔离、manifest/marketplace 一致性、语言检测、注解、literal guard、hook 端到端、报表、配置）。Claude Code 插件的 hook 测试用本地 HTTP 桩，不联网、不需要凭据。
+全部离线：`dsh-english-buddy` 的提示改写与历史存储（53 个断言级用例）、`dsh-deepseek-meter` 的状态路由、`dsh-llm-verifier` 的 18 个用例（与上游 Python 实现逐例对拍 + 假 logprob 后端的端到端编排），以及 `clds-english-buddy-for-claude` 的 52 个用例（clds/clkc/clki provider 解析、凭据隔离、manifest/marketplace 一致性、语言检测、注解、literal guard、hook 端到端、报表、配置）。Claude Code 插件的 hook 测试用本地 HTTP 桩，不联网、不需要凭据。
 
 ## 发布
 

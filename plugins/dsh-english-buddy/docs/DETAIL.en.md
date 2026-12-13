@@ -8,11 +8,22 @@ Your prompt passes through `deepseek-flash` before the model sees it: English is
 |---|---|---|
 | English with errors | Corrected; only traceable errors are touched | The corrected English |
 | English, correct | Nothing | Your original text |
-| Chinese or mixed | Restated in English, faithful to intent and scope, nothing added | The English version |
+| Chinese or mixed | Restated in English, faithful to intent and scope, nothing added, followed by one reply-language line | The English version plus `Reply in Chinese.` |
 | Starts with `::` | Rewritten into a structured English instruction (the only mode allowed to expand) | The rewrite |
 | Starts with `;;` | Passed through untouched; the prefix is stripped and no model is called | Your original text, Chinese included |
 
 Silence is the signal: the pill does not appear on a day with no rewrites.
+
+## Reply language
+
+After a Chinese prompt is restated in English, the model answers in **Chinese** by default: the plugin appends one `[Reply in Chinese. …]` line to the rewrite, so the model reads English and you get Chinese back. Japanese, Korean and other non-English prompts work the same way — the answer follows the language you wrote in.
+
+English is used only when:
+
+- your own prompt asks for it — "answer in English", "用英文回答", "请用英文回复" — that request is your confirmation, so no line is added and the model follows it;
+- you set `replyLanguage` to `english`.
+
+English prompts are never translated and get no line at all.
 
 ## Two hard rules
 
@@ -55,6 +66,7 @@ Edit the `english-buddy` row in `cordis.patch.yml`:
 | `authoritative` | `rewrite` | `rewrite`: the model sees only the English version; `original`: keep your text and inject the English version as extra context (the upstream behaviour) |
 | `strictness` | `standard` | `gentle` fixes only clear errors; `strict` also flags phrasing a native speaker would notice |
 | `translate` | `auto` | `auto` restates Chinese in English; `off` passes it through |
+| `replyLanguage` | `source` | Answer language after a translation: `source` follows the language you wrote in (English only when you asked for it); `english` always answers in English |
 | `escapePrefix` | `;;` | The pass-through prefix; `null` disables it |
 | `provider` | `null` | Explicit route; `null` probes `deepseek-account`, then `deepseek-official` |
 | `model` | `deepseek-flash` | The coaching model |

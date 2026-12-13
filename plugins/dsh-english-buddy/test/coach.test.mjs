@@ -4,6 +4,7 @@ import assert from 'node:assert/strict'
 
 import {
   buildSystem,
+  asksForEnglishReply,
   isLikelyEnglish,
   literalsOf,
   normalizeConfig,
@@ -12,6 +13,7 @@ import {
   pickCoachable,
   planMode,
   preservesLiterals,
+  replyLanguageInstruction,
   replaceText,
   shouldSkip,
   wordDiff,
@@ -282,10 +284,33 @@ test('replaceText keeps identity, source, and non-text blocks in place', () => {
 
 test('normalizeConfig rejects nonsense and fills defaults', () => {
   assert.equal(normalizeConfig({}).model, 'deepseek-flash')
+  assert.equal(normalizeConfig({}).replyLanguage, 'source')
   assert.equal(normalizeConfig({ sampleRate: 0.5 }).sampleRate, 0.5)
+  assert.equal(normalizeConfig({ replyLanguage: 'english' }).replyLanguage, 'english')
   assert.throws(() => normalizeConfig({ mode: 'sometimes' }), /mode must be one of/)
   assert.throws(() => normalizeConfig({ timeoutMs: 5 }), /timeoutMs must be an integer/)
   assert.throws(() => normalizeConfig({ authoritative: 'maybe' }), /authoritative must be one of/)
+  assert.throws(() => normalizeConfig({ replyLanguage: 'chinese' }), /replyLanguage must be one of/)
+})
+
+test('a translated prompt carries a reply-language line, unless English was asked for', () => {
+  const cfg = normalizeConfig({})
+  assert.match(replyLanguageInstruction('把这个文件的错误处理改一下', 'english', cfg, 'Chinese'), /\[Reply in Chinese\./)
+  // The script detects the language even when the coach omitted its tag.
+  assert.match(replyLanguageInstruction('把这个文件的错误处理改一下', 'english', cfg, null), /\[Reply in Chinese\./)
+  assert.match(replyLanguageInstruction('このファイルのエラー処理を直して', 'english', cfg, null), /\[Reply in Japanese\./)
+  // An explicit English request is the confirmation to switch languages.
+  assert.equal(replyLanguageInstruction('把这个文件的错误处理改一下，用英文回答', 'english', cfg, 'Chinese'), undefined)
+  assert.equal(replyLanguageInstruction('把这个文件的错误处理改一下', 'english', normalizeConfig({ replyLanguage: 'english' }), 'Chinese'), undefined)
+  // English prompts were never translated, so they keep the model's own language.
+  assert.equal(replyLanguageInstruction('refactor the auth module', 'correct', cfg, null), undefined)
+  assert.equal(replyLanguageInstruction('refactor the auth module', 'refine', cfg, null), undefined)
+  // A `::` restatement of a Chinese prompt is still translated.
+  assert.match(replyLanguageInstruction('把那个开关改名', 'refine', cfg, null), /\[Reply in Chinese\./)
+  assert.equal(asksForEnglishReply('please answer in English'), true)
+  assert.equal(asksForEnglishReply('请用英文回复'), true)
+  assert.equal(asksForEnglishReply('用英文回我'), true)
+  assert.equal(asksForEnglishReply('把这句话翻译成英文'), false)
 })
 
 // --------------------------------------------------------------- diagnostics
@@ -362,11 +387,32 @@ test('restates a Chinese prompt in English and keeps the hints', async () => {
     output: `Fix the error handling in this file; do not swallow exceptions.\n\n${SENTINEL}\n(Chinese)\n? Which file?`,
   })
   const decision = await run([userMessage('把这个文件的错误处理改一下，别吞异常')])
-  assert.equal(decision.messages[0].content[0].text, 'Fix the error handling in this file; do not swallow exceptions.')
+  const text = decision.messages[0].content[0].text
+  assert.match(text, /^Fix the error handling in this file; do not swallow exceptions\./)
+  // The model sees the language line; the transcript keeps the plain restatement.
+  assert.match(text, /\[Reply in Chinese\./)
+  assert.equal(decision.messages[0].source.englishBuddy.after, 'Fix the error handling in this file; do not swallow exceptions.')
   assert.equal(run.records[0].mode, 'english')
   assert.deepEqual(run.records[0].hints, ['Which file?'])
   assert.deepEqual(run.records[0].notes, [])
   assert.match(run.llm.calls.options[0].system, /Preserve the intent and structure exactly/)
+})
+
+test('an explicit request for English keeps the reply in English', async () => {
+  const run = harness({
+    output: `Fix the error handling in this file.\n\n${SENTINEL}\n(Chinese)`,
+  })
+  const decision = await run([userMessage('把这个文件的错误处理改一下，用英文回答')])
+  assert.equal(decision.messages[0].content[0].text, 'Fix the error handling in this file.')
+})
+
+test('replyLanguage: english restores the bare English rewrite', async () => {
+  const run = harness({
+    replyLanguage: 'english',
+    output: `Fix the error handling in this file.\n\n${SENTINEL}\n(Chinese)`,
+  })
+  const decision = await run([userMessage('把这个文件的错误处理改一下')])
+  assert.equal(decision.messages[0].content[0].text, 'Fix the error handling in this file.')
 })
 
 test('leaves a correct sentence untouched, matching the upstream eval', async () => {
@@ -415,8 +461,23 @@ test('refine mode rewrites through the prompt-engineer branch', async () => {
   const run = harness({ output: `1. Read src/app.js.\n2. Rename the flag.\n\n${SENTINEL}` })
   const decision = await run([userMessage(':: 把那个开关改名')])
   assert.match(decision.messages[0].content[0].text, /Read src\/app\.js/)
+  assert.match(decision.messages[0].content[0].text, /\[Reply in Chinese\./)
   assert.equal(run.records[0].mode, 'refine')
   assert.match(run.llm.calls.options[0].system, /prompt engineer/)
+})
+
+test('original strategy keeps a Chinese prompt and still asks for a Chinese answer', async () => {
+  const run = harness({
+    authoritative: 'original',
+    output: `Fix the error handling in this file.\n\n${SENTINEL}\n(Chinese)`,
+  })
+  const messages = [userMessage('把这个文件的错误处理改一下')]
+  const decision = await run(messages)
+  assert.equal(decision.messages.length, 2)
+  assert.equal(decision.messages[0], messages[0])
+  const context = decision.messages[1].content[0].text
+  assert.match(context, /Translated prompt:/)
+  assert.match(context, /\[Reply in Chinese\./)
 })
 
 test('original strategy keeps the prompt and appends coaching context', async () => {

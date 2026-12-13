@@ -10,6 +10,10 @@
         strictness: standard
         # auto: Chinese (and other non-English) becomes English. off: leave it alone.
         translate: auto
+        # source: after a non-English prompt is restated in English, the model is
+        # told to answer in the user's original language (and to switch only when
+        # the prompt itself asks for English). english: answer in English always.
+        replyLanguage: source
         # Prefix that sends a prompt through untouched, keeping it in Chinese.
         escapePrefix: ';;'
         provider: null

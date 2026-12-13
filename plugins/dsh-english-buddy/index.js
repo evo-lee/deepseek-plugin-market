@@ -140,6 +140,7 @@ export function apply(ctx, config) {
           diagnostics: reporter.snapshot(),
           store: { degraded: store.degraded },
           authoritative: cfg.authoritative,
+          replyLanguage: cfg.replyLanguage,
         }
         return new Response(JSON.stringify(body), {
           headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' },

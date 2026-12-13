@@ -47,6 +47,7 @@ export const DEFAULT_CONFIG = Object.freeze({
   authoritative: 'rewrite',
   strictness: 'standard',
   translate: 'auto',
+  replyLanguage: 'source',
   escapePrefix: ';;',
   provider: null,
   model: 'deepseek-flash',
@@ -63,6 +64,7 @@ const MODES = ['automatic', 'off', 'onDemand']
 const AUTHORITATIVE = ['rewrite', 'original']
 const STRICTNESS = ['gentle', 'standard', 'strict']
 const TRANSLATE = ['auto', 'off']
+const REPLY_LANGUAGE = ['source', 'english']
 
 /**
  * Validate a raw plugin-row config and fill defaults.
@@ -93,6 +95,10 @@ export function normalizeConfig(raw) {
   if (input.translate !== undefined) {
     assertOneOf('translate', input.translate, TRANSLATE)
     config.translate = input.translate
+  }
+  if (input.replyLanguage !== undefined) {
+    assertOneOf('replyLanguage', input.replyLanguage, REPLY_LANGUAGE)
+    config.replyLanguage = input.replyLanguage
   }
   if (input.escapePrefix !== undefined) {
     if (input.escapePrefix !== null && typeof input.escapePrefix !== 'string') {
@@ -207,6 +213,82 @@ export function planMode(text, config) {
   if (shouldSkip(raw)) return { kind: 'skip', text: raw }
   if (isLikelyEnglish(raw)) return { kind: 'correct', text: raw }
   return config.translate === 'auto' ? { kind: 'english', text: raw } : { kind: 'skip', text: raw }
+}
+
+/**
+ * Phrases in which the user's own words ask for an English answer.
+ *
+ * A translated prompt still carries this request, so the reply-language line
+ * must not be added: the explicit ask is the user's confirmation to switch.
+ */
+const ENGLISH_REPLY_REQUEST = [
+  /\b(?:reply|respond|answer|write|speak)\s+(?:(?:back|to\s+me)\s+)?in\s+english\b/iu,
+  /(?:用|以)\s*(?:英文|英语)\s*(?:回复|回答|作答|回应|回我|说)/u,
+  /(?:回复|回答|作答|回应|回我)\s*(?:请)?\s*(?:用|以)\s*(?:英文|英语)/u,
+]
+
+/** Writing systems that name the prompt's language without a model call. */
+const SCRIPT_LANGUAGES = [
+  // Kana first: Japanese text also contains the kanji range.
+  [/[\u3040-\u30ff]/u, 'Japanese'],
+  [/[\uac00-\ud7af]/u, 'Korean'],
+  [/[\u4e00-\u9fff]/u, 'Chinese'],
+  [/[\u0400-\u04ff]/u, 'Russian'],
+  [/[\u0600-\u06ff]/u, 'Arabic'],
+  [/[\u0e00-\u0e7f]/u, 'Thai'],
+  [/[\u0590-\u05ff]/u, 'Hebrew'],
+]
+
+/** Whether the user's own words ask for an English reply. */
+export function asksForEnglishReply(text) {
+  if (typeof text !== 'string') return false
+  return ENGLISH_REPLY_REQUEST.some(pattern => pattern.test(text))
+}
+
+/** Name the language from its writing system; undefined for Latin script. */
+function languageOfScript(text) {
+  if (typeof text !== 'string') return undefined
+  for (const [pattern, language] of SCRIPT_LANGUAGES) {
+    if (pattern.test(text)) return language
+  }
+  return undefined
+}
+
+/** Accept a `(Chinese)` source tag only when it plausibly names a language. */
+function languageOfTag(tag) {
+  if (typeof tag !== 'string') return undefined
+  const value = tag.trim()
+  if (!/^[A-Za-z][A-Za-z '-]{2,24}$/u.test(value)) return undefined
+  const lowered = value.toLowerCase()
+  if (lowered === 'source language' || CATEGORIES.includes(lowered)) return undefined
+  return value
+}
+
+/**
+ * The model-facing line that keeps the answer in the user's language.
+ *
+ * In `rewrite` mode the model only sees English, so a Chinese prompt would
+ * otherwise come back answered in English. The line is added only when the
+ * source prompt was non-English and did not itself ask for English: an explicit
+ * request is the user's confirmation to switch, and `replyLanguage: 'english'`
+ * restores the old behaviour for every prompt.
+ *
+ * @param original - the prompt exactly as the user typed it.
+ * @param kind - the coaching mode (`english` or `refine` can change language).
+ * @param config - a normalized configuration.
+ * @param sourceTag - the `(Chinese)` tag the coach may have returned.
+ * @returns the instruction to append, or undefined when no line is needed.
+ */
+export function replyLanguageInstruction(original, kind, config, sourceTag) {
+  if (config.replyLanguage !== 'source') return undefined
+  if (kind !== 'english' && kind !== 'refine') return undefined
+  if (kind === 'refine' && isLikelyEnglish(original)) return undefined
+  if (asksForEnglishReply(original)) return undefined
+  const language = languageOfScript(original) ?? languageOfTag(sourceTag)
+  if (language === undefined) {
+    return '[Reply in the language the user originally wrote. The prompt was translated into English before it reached you; answer in that language unless the request explicitly asks for another one.]'
+  }
+  return `[Reply in ${language}. The prompt was translated from ${language} into English before it reached you; answer in ${language} unless the request explicitly asks for another language.]`
 }
 
 /** Deterministic 0–1 sample position for one prompt. */

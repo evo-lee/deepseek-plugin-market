@@ -11,6 +11,7 @@ DeepSeek Harness 插件：在模型看到你的 prompt 之前，用 `deepseek-fl
 - 走 `agent/pre-step`，在请求组装前替换消息文本；`prepareCall` 走本机已配好的 DeepSeek 路由，不需要第二个 API key。
 - 只修可追溯的错误，不为「更优雅」改写；改写一律过 literal guard（反引号代码、数字+单位、路径、标识符、`--flag`、文件名逐字保留），不过就原文照发。**引号只是引用**：想让某段文字原样保留，用反引号把它包起来。
 - `::` 前缀进入重写模式（唯一允许扩写）；`;;` 前缀原样放行（需要保持中文时用）。
+- **回答语言默认跟随你**：中文被译成英文后，模型仍用中文回答；只有你的原话明确要求英文（「用英文回答」「answer in English」）才用英文。
 - 当天没有改动时药丸不出现；`/english-buddy-today`、`/english-buddy-stats` 出报告。
 
 ## 安装
@@ -30,7 +31,7 @@ Host 侧改动需要重启或重新启用插件行；客户端改动刷新页面
 | `index.js` | Host 接线：校验配置、开历史存储、注册 pre-step 监听、两个命令、状态路由 |
 | `pipeline.js` | 教练流水线：路由探测、辅助模型调用、pre-step 重写逻辑（与 Cordis 解耦，可离线测） |
 | `diagnostics.js` | 降级记录：每个失败码各自的严重级别、去重、最近的失败窗口（供状态路由与药丸显示） |
-| `coach.js` | 纯逻辑：模式判定、system prompt、输出解析、literal guard、词级 diff |
+| `coach.js` | 纯逻辑：模式判定、system prompt、输出解析、literal guard、词级 diff、回答语言指令 |
 | `store.js` | 历史：按日 JSONL、容错读取、汇总、两个报告文本 |
 | `client.js` | Client：向 `conversation.composer.dock` 注册纠错药丸 |
 | `cordis.patch.yml` | 插入 `english-buddy` 插件行与默认配置 |
@@ -71,5 +72,6 @@ node test/store.test.mjs   # JSONL、容错读取、汇总、保留期、报告�
 - 模型只看到英文；气泡位置显示你的原话，英文收成小字 `The user said, "…"`（原话存在消息 `source` 里，不进模型上下文）。
 - literal guard 是机械检查，挡不住「换了词但意思变了」；这种时候用 `;;`。
 - 每次提交多 0.8–2 秒；可用 `sampleRate`、`onDemand`、`timeoutMs` 收紧。
+- 回答语言靠改写末尾的一行指令约束，模型仍可能不遵守；这时再说一句「用中文」即可，`replyLanguage: english` 可恢复旧的「一律英文」行为。
 - 只移植了纠错/重述主干；上游的 `/review`、`/drill`、`writing-guide` 技能与批改子代理未包含。
 - 规则与格式参考 [`xiaolai/english-buddy-for-claude`](https://github.com/xiaolai/english-buddy-for-claude)（ISC），实现按 DSH 接口重写。

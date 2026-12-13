@@ -16,6 +16,7 @@ import {
   pickCoachable,
   planMode,
   preservesLiterals,
+  replyLanguageInstruction,
   replaceText,
   sampledIn,
   wordDiff,
@@ -239,6 +240,11 @@ export function createPipeline(options) {
         return decision
       }
 
+      // The model only sees the rewritten prompt. When that rewrite changed the
+      // language, say which language the answer belongs in; the user's own
+      // explicit "answer in English" wins over this line.
+      const replyLine = replyLanguageInstruction(plan.text, plan.kind, cfg, parsed.source)
+
       const sid = payload?.agent?.id === undefined ? '' : String(payload.agent.id)
       if (parsed.kind === 'clean') {
         store.append({ v: 1, at: Date.now(), sid, mode: 'clean', ms: answered.ms })
@@ -279,14 +285,15 @@ export function createPipeline(options) {
 
       if (cfg.authoritative === 'original') {
         // The user's text stays the message; the English is extra context.
-        const text = `Coaching is supplementary. The original user prompt is authoritative; preserve literal code, names, constraints and intent.\n${contextText(plan.kind, parsed.text)}`
+        const context = `${contextText(plan.kind, parsed.text)}${replyLine === undefined ? '' : `\n\n${replyLine}`}`
+        const text = `Coaching is supplementary. The original user prompt is authoritative; preserve literal code, names, constraints and intent.\n${context}`
         return { ...decision, messages: appendContextMessage(batch, text, randomUUID()) }
       }
       // Rewrite mode: the model sees English only, while the durable display
       // annotation keeps the user's own wording visible in the transcript.
       return {
         ...decision,
-        messages: replaceText(batch, target.index, parsed.text, {
+        messages: replaceText(batch, target.index, replyLine === undefined ? parsed.text : `${parsed.text}\n\n${replyLine}`, {
           before: plan.text,
           after: parsed.text,
           mode: plan.kind,
