@@ -5,8 +5,8 @@
     "zh": "litang 的 DeepSeek Harness 插件"
   },
   "description": {
-    "en": "A prompt coach, a usage meter, and a graded output verifier for DeepSeek Harness.",
-    "zh": "DeepSeek Harness 的英文提示教练、用量表与 LLM 输出验证器。"
+    "en": "A prompt coach, a usage meter, a graded output verifier, and a planner/executor orchestrator for DeepSeek Harness.",
+    "zh": "DeepSeek Harness 的英文提示教练、用量表、LLM 输出验证器与规划/执行编排器。"
   },
   "metadata": {
     "categories": {
@@ -27,6 +27,12 @@
           "en": "Verification and ranking",
           "zh": "验证与排序"
         }
+      },
+      "orchestration": {
+        "title": {
+          "en": "Orchestration",
+          "zh": "编排"
+        }
       }
     }
   },
@@ -36,11 +42,11 @@
       "versions": [
         {
           "version": "0.1.2",
-          "publishTimestamp": 1797173031,
+          "publishTimestamp": 1797848034,
           "source": {
             "type": "git",
             "url": "https://github.com/evo-lee/deepseek-plugin-market",
-            "commit": "2e70c101cfc841b98692e23488425fb612fca71e",
+            "commit": "45bc73f62d86d13230427d0cced05da3f1d3563a",
             "path": "plugins/dsh-english-buddy"
           }
         }
@@ -67,11 +73,11 @@
       "versions": [
         {
           "version": "0.1.0",
-          "publishTimestamp": 1797173031,
+          "publishTimestamp": 1797848034,
           "source": {
             "type": "git",
             "url": "https://github.com/evo-lee/deepseek-plugin-market",
-            "commit": "2e70c101cfc841b98692e23488425fb612fca71e",
+            "commit": "45bc73f62d86d13230427d0cced05da3f1d3563a",
             "path": "plugins/dsh-deepseek-meter"
           }
         }
@@ -98,11 +104,11 @@
       "versions": [
         {
           "version": "0.1.0",
-          "publishTimestamp": 1797173031,
+          "publishTimestamp": 1797848034,
           "source": {
             "type": "git",
             "url": "https://github.com/evo-lee/deepseek-plugin-market",
-            "commit": "2e70c101cfc841b98692e23488425fb612fca71e",
+            "commit": "45bc73f62d86d13230427d0cced05da3f1d3563a",
             "path": "plugins/dsh-llm-verifier"
           }
         }
@@ -122,6 +128,37 @@
       "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzNiIgaGVpZ2h0PSIzNiIgdmlld0JveD0iMCAwIDM2IDM2IiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IlJhbmtlZCBjYW5kaWRhdGVzIj4KICA8ZyBmaWxsPSIjYTljZGU5Ij4KICAgIDxyZWN0IHg9IjQuNSIgeT0iMTkiIHdpZHRoPSI2IiBoZWlnaHQ9IjEwIiByeD0iMS41Ii8+CiAgICA8cmVjdCB4PSIxNSIgeT0iMTMiIHdpZHRoPSI2IiBoZWlnaHQ9IjE2IiByeD0iMS41Ii8+CiAgPC9nPgogIDxyZWN0IHg9IjI1LjUiIHk9IjciIHdpZHRoPSI2IiBoZWlnaHQ9IjIyIiByeD0iMS41IiBmaWxsPSIjMjQ3YmJmIi8+Cjwvc3ZnPgo=",
       "metadata": {
         "category": "verification"
+      }
+    },
+    {
+      "name": "dsh-kimi-orchestrator",
+      "versions": [
+        {
+          "version": "0.1.0",
+          "publishTimestamp": 1797848034,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/evo-lee/deepseek-plugin-market",
+            "commit": "45bc73f62d86d13230427d0cced05da3f1d3563a",
+            "path": "plugins/dsh-kimi-orchestrator"
+          }
+        }
+      ],
+      "repository": {
+        "url": "https://github.com/evo-lee/deepseek-plugin-market",
+        "directory": "plugins/dsh-kimi-orchestrator"
+      },
+      "title": {
+        "en": "Kimi orchestrator",
+        "zh": "Kimi 编排器"
+      },
+      "description": {
+        "en": "Kimi plans and reviews read-only while scoped implementation runs on DeepSeek Flash or Kimi K2.8 Preview in an executor child agent.",
+        "zh": "让 Kimi 只读规划和验收，把具体实现阻塞式交给 DeepSeek Flash 或 Kimi K2.8 Preview 执行子代理。"
+      },
+      "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzNiIgaGVpZ2h0PSIzNiIgdmlld0JveD0iMCAwIDM2IDM2IiByb2xlPSJpbWciIGFyaWEtbGFiZWw9Ik9yY2hlc3RyYXRvciBhbmQgZXhlY3V0b3IgaGFuZG9mZiI+CiAgPHJlY3QgeD0iMTAuNSIgeT0iNCIgd2lkdGg9IjE1IiBoZWlnaHQ9IjgiIHJ4PSIyLjUiIGZpbGw9IiMyNDdiYmYiLz4KICA8cmVjdCB4PSIxMC41IiB5PSIyNCIgd2lkdGg9IjE1IiBoZWlnaHQ9IjgiIHJ4PSIyLjUiIGZpbGw9IiMyYTlkOGYiLz4KICA8cGF0aCBkPSJNMjguNSAxMGM0IDUgNCAxMSAwIDE2IiBmaWxsPSJub25lIiBzdHJva2U9IiMyNDdiYmYiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgPHBhdGggZD0ibTI1LjggMjQuOCAyLjcgMi43IDIuNy0yLjciIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzI0N2JiZiIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8cGF0aCBkPSJNNy41IDI2Yy00LTUtNC0xMSAwLTE2IiBmaWxsPSJub25lIiBzdHJva2U9IiMyYTlkOGYiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgPHBhdGggZD0ibTQuOCAxMS4yIDIuNy0yLjcgMi43IDIuNyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMmE5ZDhmIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgo8L3N2Zz4K",
+      "metadata": {
+        "category": "orchestration"
       }
     }
   ]
