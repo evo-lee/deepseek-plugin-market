@@ -24,13 +24,19 @@ import { fileURLToPath } from 'node:url'
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 
 /** Plugin directories, in display order. */
-const ORDER = ['dsh-english-buddy', 'dsh-deepseek-meter', 'dsh-llm-verifier']
+const ORDER = [
+  'dsh-english-buddy',
+  'dsh-deepseek-meter',
+  'dsh-llm-verifier',
+  'dsh-kimi-orchestrator',
+]
 
 /** Category per package name; `metadata.categories` below declares them. */
 const CATEGORY = {
   'dsh-english-buddy': 'coaching',
   'dsh-deepseek-meter': 'observability',
   'dsh-llm-verifier': 'verification',
+  'dsh-kimi-orchestrator': 'orchestration',
 }
 
 /** Largest inline icon the index format allows. */
@@ -182,14 +188,15 @@ const index = {
   format: 1,
   title: { en: 'DeepSeek Harness plugins by litang', zh: 'litang 的 DeepSeek Harness 插件' },
   description: {
-    en: 'A prompt coach, a usage meter, and a graded output verifier for DeepSeek Harness.',
-    zh: 'DeepSeek Harness 的英文提示教练、用量表与 LLM 输出验证器。',
+    en: 'A prompt coach, a usage meter, a graded output verifier, and a planner/executor orchestrator for DeepSeek Harness.',
+    zh: 'DeepSeek Harness 的英文提示教练、用量表、LLM 输出验证器与规划/执行编排器。',
   },
   metadata: {
     categories: {
       coaching: { title: { en: 'Language coaching', zh: '语言教练' } },
       observability: { title: { en: 'Usage and balance', zh: '用量与余额' } },
       verification: { title: { en: 'Verification and ranking', zh: '验证与排序' } },
+      orchestration: { title: { en: 'Orchestration', zh: '编排' } },
     },
   },
   plugins,

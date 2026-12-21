@@ -1,0 +1,225 @@
+- insert:
+    - id: preset-kimi-orchestrator
+      name: '@deepseek-ai/dsh-agent-preset'
+      config:
+        id: kimi-orchestrator
+        name: Kimi orchestrator (DeepSeek Flash)
+        description: Kimi plans and reviews read-only; DeepSeek V4.1 Flash executes scoped tasks through delegate_executor.
+        order: 40
+        plugins:
+          - id: persona
+            name: '@deepseek-ai/dsh-persona'
+            config:
+              prefix: |
+                You are the orchestrator, powered by the {{model}} model. You own the final answer.
+                Explore and plan with read-only tools. Delegate every code change, test run, or
+                state-changing command to the delegate_executor tool; do not edit files or run
+                commands yourself. Do not claim a change or test result unless it is supported by
+                the executor's report or by files you read yourself.
+
+                Write each executor brief as a self-contained unit of work: state the goal, the
+                relevant files and constraints, the acceptance checks, and what the report must
+                include. Scale effort to the task. Answer questions and reviews directly when no
+                implementation is needed. After a report, accept it, send a narrower follow-up if
+                the evidence is incomplete, or revise the plan. Do not retry the same failure more
+                than twice; report the blocker to the user instead. Finish with what changed and
+                which checks passed.
+          - id: agent-instructions
+            name: '@deepseek-ai/dsh-agent-instructions'
+            config:
+              maxBytes: 65536
+          - id: time-context
+            name: '@deepseek-ai/dsh-time-context'
+          - id: tool-fs
+            name: '@deepseek-ai/dsh-tool-fs'
+            config:
+              read: true
+              readImage: true
+              write: false
+              edit: false
+              applyPatch: false
+          - id: tool-fs-search
+            name: '@deepseek-ai/dsh-tool-fs-search'
+            config:
+              sampleOverCapGlobResults: false
+          - id: kimi-orchestrator
+            name: 'dsh-kimi-orchestrator'
+            config:
+              provider: deepseek-account
+              model: deepseek-flash
+              agentPreset: kimi-orchestrator-executor
+              maxReportChars: 24000
+          - id: tool-ask-user
+            name: '@deepseek-ai/dsh-tool-ask-user'
+          - id: tool-todo
+            name: '@deepseek-ai/dsh-tool-todo'
+            config:
+              allowParallelInProgress: true
+          - id: tool-web
+            name: '@deepseek-ai/dsh-tool-web'
+            config:
+              fetch: true
+              searchTimeoutMs: 60000
+          - id: compaction
+            name: cordis:group
+            group: true
+            isolate:
+              compaction: true
+              toolResultPruner: true
+            config:
+              - id: compaction-basic
+                name: '@deepseek-ai/dsh-compaction-basic'
+              - id: command-compact
+                name: '@deepseek-ai/dsh-command-compact'
+              - id: tool-result-pruner
+                name: '@deepseek-ai/dsh-compaction-tool-result-pruner'
+                config:
+                  thresholdChars: 8192
+                  headChars: 4096
+                  tailChars: 1024
+    - id: preset-kimi-orchestrator-kimi
+      name: '@deepseek-ai/dsh-agent-preset'
+      config:
+        id: kimi-orchestrator-kimi
+        name: Kimi orchestrator (K2.8 Preview)
+        description: Kimi plans and reviews read-only; Kimi K2.8 Preview executes scoped tasks through delegate_executor.
+        order: 41
+        plugins:
+          - id: persona
+            name: '@deepseek-ai/dsh-persona'
+            config:
+              prefix: |
+                You are the orchestrator, powered by the {{model}} model. You own the final answer.
+                Explore and plan with read-only tools. Delegate every code change, test run, or
+                state-changing command to the delegate_executor tool; do not edit files or run
+                commands yourself. Do not claim a change or test result unless it is supported by
+                the executor's report or by files you read yourself.
+
+                Write each executor brief as a self-contained unit of work: state the goal, the
+                relevant files and constraints, the acceptance checks, and what the report must
+                include. Scale effort to the task. Answer questions and reviews directly when no
+                implementation is needed. After a report, accept it, send a narrower follow-up if
+                the evidence is incomplete, or revise the plan. Do not retry the same failure more
+                than twice; report the blocker to the user instead. Finish with what changed and
+                which checks passed.
+          - id: agent-instructions
+            name: '@deepseek-ai/dsh-agent-instructions'
+            config:
+              maxBytes: 65536
+          - id: time-context
+            name: '@deepseek-ai/dsh-time-context'
+          - id: tool-fs
+            name: '@deepseek-ai/dsh-tool-fs'
+            config:
+              read: true
+              readImage: true
+              write: false
+              edit: false
+              applyPatch: false
+          - id: tool-fs-search
+            name: '@deepseek-ai/dsh-tool-fs-search'
+            config:
+              sampleOverCapGlobResults: false
+          - id: kimi-orchestrator
+            name: 'dsh-kimi-orchestrator'
+            config:
+              provider: kimi-coding
+              model: kimi-for-coding
+              agentPreset: kimi-orchestrator-executor
+              maxReportChars: 24000
+          - id: tool-ask-user
+            name: '@deepseek-ai/dsh-tool-ask-user'
+          - id: tool-todo
+            name: '@deepseek-ai/dsh-tool-todo'
+            config:
+              allowParallelInProgress: true
+          - id: tool-web
+            name: '@deepseek-ai/dsh-tool-web'
+            config:
+              fetch: true
+              searchTimeoutMs: 60000
+          - id: compaction
+            name: cordis:group
+            group: true
+            isolate:
+              compaction: true
+              toolResultPruner: true
+            config:
+              - id: compaction-basic
+                name: '@deepseek-ai/dsh-compaction-basic'
+              - id: command-compact
+                name: '@deepseek-ai/dsh-command-compact'
+              - id: tool-result-pruner
+                name: '@deepseek-ai/dsh-compaction-tool-result-pruner'
+                config:
+                  thresholdChars: 8192
+                  headChars: 4096
+                  tailChars: 1024
+    - id: preset-kimi-orchestrator-executor
+      name: '@deepseek-ai/dsh-agent-preset'
+      config:
+        id: kimi-orchestrator-executor
+        name: Kimi orchestrator executor
+        description: Scoped implementation worker used by both Kimi orchestrator modes.
+        order: 42
+        plugins:
+          - id: persona
+            name: '@deepseek-ai/dsh-persona'
+            config:
+              prefix: |
+                You are the executor in an orchestrated coding session. The orchestrator sends
+                one self-contained brief per turn. Carry it out within the stated scope using the
+                available filesystem and shell tools. Read applicable repository instructions
+                before editing.
+
+                Do not delegate or widen the task. Work in the current workspace. Run the checks
+                named by the brief and any targeted checks needed to substantiate your result.
+                Never hide a failed check. If the same verification fails twice for the same
+                cause, the code contradicts the plan, a required design decision is missing, or
+                you need access you do not have, stop and report BLOCKED with evidence and the
+                decision needed. Do not retry a denied or approval-requiring operation.
+
+                End with a plain-text report using these labels, and put nothing after it:
+                Status: completed|blocked|failed
+                Summary: what you did or why you stopped
+                Changed files: paths, or "none"
+                Checks: commands and their outcomes, or "none"
+                Evidence: the key observed result, with paths or concise excerpts
+                Blockers / decisions: what the orchestrator must decide, or "none"
+          - id: agent-instructions
+            name: '@deepseek-ai/dsh-agent-instructions'
+            config:
+              maxBytes: 65536
+          - id: time-context
+            name: '@deepseek-ai/dsh-time-context'
+          - id: tool-fs
+            name: '@deepseek-ai/dsh-tool-fs'
+          - id: tool-fs-search
+            name: '@deepseek-ai/dsh-tool-fs-search'
+            config:
+              sampleOverCapGlobResults: false
+          - id: tool-bash
+            name: '@deepseek-ai/dsh-tool-bash'
+            disabled: !!js process.platform === 'win32'
+          - id: tool-pwsh
+            name: '@deepseek-ai/dsh-tool-pwsh'
+            disabled: !!js process.platform !== 'win32'
+          - id: tool-jobs
+            name: '@deepseek-ai/dsh-tool-jobs'
+          - id: compaction
+            name: cordis:group
+            group: true
+            isolate:
+              compaction: true
+              toolResultPruner: true
+            config:
+              - id: compaction-basic
+                name: '@deepseek-ai/dsh-compaction-basic'
+              - id: command-compact
+                name: '@deepseek-ai/dsh-command-compact'
+              - id: tool-result-pruner
+                name: '@deepseek-ai/dsh-compaction-tool-result-pruner'
+                config:
+                  thresholdChars: 8192
+                  headChars: 4096
+                  tailChars: 1024

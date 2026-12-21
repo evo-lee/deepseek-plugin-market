@@ -154,15 +154,14 @@ const criteriaParameter = {
     properties: {
       name: {
         type: 'string',
-        required: true,
         description: 'Short criterion name, e.g. "Final Answer Correctness".',
       },
       description: {
         type: 'string',
-        required: true,
         description: 'How to score it: say where to look, what scores high, what scores low, and what to ignore.',
       },
     },
+    required: ['name', 'description'],
   },
 }
 
@@ -264,34 +263,37 @@ export function apply(ctx, config) {
       + 'than a single label. Costs one verifier call per criterion, repeat and '
       + 'compared pair; raise `pivots` for accuracy, lower it for cost.',
     parameters: {
-      problem: {
-        type: 'string',
-        required: true,
-        description: 'The task the candidates were trying to solve, including any constraints a correct result must satisfy.',
-      },
-      candidates: {
-        type: 'array',
-        required: true,
-        description: 'One entry per candidate answer or agent trajectory (2-12). Put the full text in, not a file path.',
-        items: {
+      type: 'object',
+      additionalProperties: false,
+      properties: {
+        problem: {
           type: 'string',
-          description: 'One candidate answer or trajectory, including the observed output that proves it worked.',
+          description: 'The task the candidates were trying to solve, including any constraints a correct result must satisfy.',
+        },
+        candidates: {
+          type: 'array',
+          description: 'One entry per candidate answer or agent trajectory (2-12). Put the full text in, not a file path.',
+          items: {
+            type: 'string',
+            description: 'One candidate answer or trajectory, including the observed output that proves it worked.',
+          },
+        },
+        criteria: criteriaParameter,
+        criteriaFile: criteriaFileParameter,
+        pivots: {
+          type: 'integer',
+          description: 'How many leading candidates become pivots (default 2). Cost grows as O(N*P); higher compares the top candidates more carefully.',
+        },
+        nEvaluations: {
+          type: 'integer',
+          description: 'Independent verifier repeats per comparison (default 2). Odd repeats swap the A/B slots so positional bias cancels.',
+        },
+        seed: {
+          type: 'integer',
+          description: 'Seed for the random comparison cycle (default 0). Same seed and inputs replay the same tournament.',
         },
       },
-      criteria: criteriaParameter,
-      criteriaFile: criteriaFileParameter,
-      pivots: {
-        type: 'integer',
-        description: 'How many leading candidates become pivots (default 2). Cost grows as O(N*P); higher compares the top candidates more carefully.',
-      },
-      nEvaluations: {
-        type: 'integer',
-        description: 'Independent verifier repeats per comparison (default 2). Odd repeats swap the A/B slots so positional bias cancels.',
-      },
-      seed: {
-        type: 'integer',
-        description: 'Seed for the random comparison cycle (default 0). Same seed and inputs replay the same tournament.',
-      },
+      required: ['problem', 'candidates'],
     },
     output: {
       schema: {
@@ -377,27 +379,29 @@ export function apply(ctx, config) {
       + 'fine-grained rewards in [0, 1]. Use it to decide between two options, '
       + 'or to score a revised answer against the original.',
     parameters: {
-      problem: {
-        type: 'string',
-        required: true,
-        description: 'The task both candidates were trying to solve.',
+      type: 'object',
+      additionalProperties: false,
+      properties: {
+        problem: {
+          type: 'string',
+          description: 'The task both candidates were trying to solve.',
+        },
+        candidateA: {
+          type: 'string',
+          description: 'First candidate, shown to the verifier in slot A.',
+        },
+        candidateB: {
+          type: 'string',
+          description: 'Second candidate, shown to the verifier in slot B.',
+        },
+        criteria: criteriaParameter,
+        criteriaFile: criteriaFileParameter,
+        nEvaluations: {
+          type: 'integer',
+          description: 'Independent verifier repeats per criterion (default 1). The rewards are their mean; repeats do not swap slots here.',
+        },
       },
-      candidateA: {
-        type: 'string',
-        required: true,
-        description: 'First candidate, shown to the verifier in slot A.',
-      },
-      candidateB: {
-        type: 'string',
-        required: true,
-        description: 'Second candidate, shown to the verifier in slot B.',
-      },
-      criteria: criteriaParameter,
-      criteriaFile: criteriaFileParameter,
-      nEvaluations: {
-        type: 'integer',
-        description: 'Independent verifier repeats per criterion (default 1). The rewards are their mean; repeats do not swap slots here.',
-      },
+      required: ['problem', 'candidateA', 'candidateB'],
     },
     output: {
       schema: {
@@ -456,29 +460,32 @@ export function apply(ctx, config) {
       + 'does not grow with trajectory length. Use it to compare two attempts, '
       + 'or to find the step where an attempt went wrong.',
     parameters: {
-      problem: {
-        type: 'string',
-        required: true,
-        description: 'The task the agent was given.',
-      },
-      steps: {
-        type: 'array',
-        required: true,
-        description: 'The agent steps in order, each one action plus the output it produced.',
-        items: {
+      type: 'object',
+      additionalProperties: false,
+      properties: {
+        problem: {
           type: 'string',
-          description: 'One step: what the agent did and what it observed.',
+          description: 'The task the agent was given.',
+        },
+        steps: {
+          type: 'array',
+          description: 'The agent steps in order, each one action plus the output it produced.',
+          items: {
+            type: 'string',
+            description: 'One step: what the agent did and what it observed.',
+          },
+        },
+        checkpoints: {
+          type: 'array',
+          description: '1-based step numbers to score, e.g. [2, 5, 9]. Defaults to the interior steps.',
+          items: { type: 'integer' },
+        },
+        nEvaluations: {
+          type: 'integer',
+          description: 'Independent repeats of the whole curve (default 1); the reported curve is their mean.',
         },
       },
-      checkpoints: {
-        type: 'array',
-        description: '1-based step numbers to score, e.g. [2, 5, 9]. Defaults to the interior steps.',
-        items: { type: 'integer' },
-      },
-      nEvaluations: {
-        type: 'integer',
-        description: 'Independent repeats of the whole curve (default 1); the reported curve is their mean.',
-      },
+      required: ['problem', 'steps'],
     },
     output: {
       schema: {

@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Kimi orchestrator",
+    "description": "Kimi plans and reviews read-only while scoped implementation runs on DeepSeek Flash or Kimi K2.8 Preview in an executor child agent.",
+    "detail": "docs/DETAIL.en.md"
+  }
+}

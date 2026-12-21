@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Kimi 编排器",
+    "description": "让 Kimi 只读规划和验收，把具体实现阻塞式交给 DeepSeek Flash 或 Kimi K2.8 Preview 执行子代理。",
+    "detail": "docs/DETAIL.md"
+  }
+}

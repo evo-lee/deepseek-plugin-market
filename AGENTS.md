@@ -88,6 +88,18 @@ from a profile bundle therefore fails to resolve. Write Host code against
 Installing a duplicate copy of a Harness package into the profile works but
 creates a second module instance; do not do it.
 
+### Tool parameter schemas
+
+In 0.3.0-rc.4, a raw `ctx.tools.register()` definition's `parameters` is sent as
+the function tool's JSON Schema. It must have top-level `type: 'object'`, a
+`properties` map, and a `required` **array** at each object level. Do not use
+the older descriptor-map form or put `required: true` inside a property:
+DeepSeek tolerated it, but Kimi's OpenAI-compatible endpoint rejects the whole
+request with `tools.function.parameters.type is required and must be "object"`.
+`dsh-llm-verifier` was fixed for this and now has an offline schema regression
+test. `output.schema` follows the more usual JSON Schema shape, so keep it
+valid JSON Schema too.
+
 ### Rewriting a prompt before the model sees it
 
 `agent/pre-step` is the only pre-request rewrite point.

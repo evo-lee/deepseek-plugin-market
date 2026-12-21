@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36" role="img" aria-label="Orchestrator and executor handoff">
+  <rect x="10.5" y="4" width="15" height="8" rx="2.5" fill="#247bbf"/>
+  <rect x="10.5" y="24" width="15" height="8" rx="2.5" fill="#2a9d8f"/>
+  <path d="M28.5 10c4 5 4 11 0 16" fill="none" stroke="#247bbf" stroke-width="2" stroke-linecap="round"/>
+  <path d="m25.8 24.8 2.7 2.7 2.7-2.7" fill="none" stroke="#247bbf" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M7.5 26c-4-5-4-11 0-16" fill="none" stroke="#2a9d8f" stroke-width="2" stroke-linecap="round"/>
+  <path d="m4.8 11.2 2.7-2.7 2.7 2.7" fill="none" stroke="#2a9d8f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

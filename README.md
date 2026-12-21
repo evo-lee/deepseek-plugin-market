@@ -12,6 +12,7 @@
 | [`dsh-english-buddy`](plugins/dsh-english-buddy/) | DSH | 在模型看到之前把 prompt 纠错或改写成英文（中文→英文、`::` 重写、`;;` 原样放行），输入框下方显示今天改了什么，`/english-buddy-today` 出日报 |
 | [`dsh-deepseek-meter`](plugins/dsh-deepseek-meter/) | DSH | 输入框下方显示 DeepSeek 账户余额与今日 token 用量，悬停看明细，点击刷新 |
 | [`dsh-llm-verifier`](plugins/dsh-llm-verifier/) | DSH | 用 LLM-as-a-Verifier 的 token logprob 细粒度奖励给候选答案排名（`verifier_select`）、对比 A/B（`verifier_compare`）、给 Agent 轨迹打进度曲线（`verifier_track`）；设置页列出每次运行。需要支持 logprob 的后端（默认 DeepSeek） |
+| [`dsh-kimi-orchestrator`](plugins/dsh-kimi-orchestrator/) | DSH | Kimi K3.1 Pro 只读规划、委派和验收；执行器可选 DeepSeek V4.1 Flash 或 Kimi K2.8 Preview，在独立子代理里改代码、跑检查，再通过阻塞式 `delegate_executor` 工具交回报告 |
 | [`clds-english-buddy-for-claude`](plugins/clds-english-buddy-for-claude/) | Claude Code | 在 clds/DeepSeek、clkc/Kimi Code、clki/Kimi 等 clai 启动器下纠错、翻译、`::` 精炼；复用当前 provider 的 Anthropic 兼容端点，不需要第二个 key；报表由脚本算，模型只展示 |
 | [`llm-verifier-for-claude`](plugins/llm-verifier-for-claude/) | Claude Code | LLM-as-a-Verifier 的 Claude Code 版：自带 stdio MCP server，模型可直接调 `verifier_select` / `verifier_compare` / `verifier_track`；clds 会话零配置复用 DeepSeek key，clkc/clki 端点会拒绝该 token；`/llm-verifier-for-claude:doctor` 诊断 |
 | [`agy-english-buddy`](plugins/agy-english-buddy/) | Antigravity | Antigravity 原生插件：通过 `PreInvocation` Hook 复用 `gemini-4-hydrogen-low` 模型，实现英文纠错、中译英（`The user said:` 可见展示并转发给主 Agent）、错误率统计与全部 7 个工作流 |
@@ -32,6 +33,7 @@ DSH、Claude Code 以及 `agy-llm-verifier` 都是纯 JS、零运行时依赖；
 │   ├── dsh-english-buddy/      # DSH 插件，自带 README / docs / locale / icon / test
 │   ├── dsh-deepseek-meter/     # DSH 插件
 │   ├── dsh-llm-verifier/       # DSH 插件（LLM-as-a-Verifier 排名 / 进度打分）
+│   ├── dsh-kimi-orchestrator/  # DSH 插件（Kimi 规划，DeepSeek Flash 执行）
 │   ├── clds-english-buddy-for-claude/  # Claude Code 插件（clds/clkc/clki），不进 DSH 索引
 │   ├── llm-verifier-for-claude/    # Claude Code 插件（Stdio MCP + Skill），不进 DSH 索引
 │   ├── agy-english-buddy/      # Antigravity 原生插件（PreInvocation + Skill），不进 DSH 索引
@@ -49,6 +51,7 @@ DSH、Claude Code 以及 `agy-llm-verifier` 都是纯 JS、零运行时依赖；
 dsh plugin --profile desktop add ./plugins/dsh-english-buddy
 dsh plugin --profile desktop add ./plugins/dsh-deepseek-meter
 dsh plugin --profile desktop add ./plugins/dsh-llm-verifier
+dsh plugin --profile desktop add ./plugins/dsh-kimi-orchestrator
 ```
 
 或者用 GUI：**Plugins → Add plugin** 选目录。开发时用 `link:` 装一次，之后改代码只需重启或重新启用插件行。
